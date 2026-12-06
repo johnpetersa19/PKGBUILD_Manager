@@ -60,7 +60,9 @@ Adw.ApplicationWindow clean_window {
         transition-duration: 200;
         reveal-child: false;
 
-        child: Gtk.ProgressBar clean_progress {};
+        child: Gtk.ProgressBar clean_progress {
+          show-text: true;
+        };
       }
 
       Gtk.Box {
