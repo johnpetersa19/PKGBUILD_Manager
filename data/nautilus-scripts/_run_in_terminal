@@ -1,13 +1,17 @@
 #!/bin/bash
 # _run_in_terminal: internal helper used by other PKGBUILD Manager scripts.
-# Usage: source _run_in_terminal && run_in_terminal "<command>"
+# Usage: source _run_in_terminal && run_in_terminal <program> [args...]
 #
 # The terminal is launched fully detached — closing it never affects
 # the file manager window.
 
 run_in_terminal() {
-    local cmd="$1"
-    local wait_key="echo; read -n1 -rsp '$MSG_PRESS_ANY_KEY' && echo"
+    if [ "$#" -eq 0 ]; then
+        return 1
+    fi
+
+    export PKGBUILD_MANAGER_WAIT_MSG="${MSG_PRESS_ANY_KEY:-Press any key to continue...}"
+    local inner_script='"$@"; echo; read -n1 -rsp "$PKGBUILD_MANAGER_WAIT_MSG" && echo; exec bash'
 
     # setsid cria uma nova sessão de processo, isolando completamente do
     # Nautilus. Sem isso, gnome-terminal/kgx perdem a sessão D-Bus antes
@@ -18,41 +22,41 @@ run_in_terminal() {
 
     # 1. Official terminal emulators for Desktop Environments
     if command -v gnome-terminal &>/dev/null; then
-        _launch gnome-terminal -- bash -c "$cmd; $wait_key; exec bash"
+        _launch gnome-terminal -- bash -c "$inner_script" _ "$@"
     elif command -v kgx &>/dev/null; then
-        _launch kgx -- bash -c "$cmd; $wait_key; exec bash"
+        _launch kgx -- bash -c "$inner_script" _ "$@"
     elif command -v konsole &>/dev/null; then
-        _launch konsole -- bash -c "$cmd; $wait_key; exec bash"
+        _launch konsole -- bash -c "$inner_script" _ "$@"
     elif command -v xfce4-terminal &>/dev/null; then
-        _launch xfce4-terminal -- bash -c "$cmd; $wait_key; exec bash"
+        _launch xfce4-terminal -- bash -c "$inner_script" _ "$@"
     elif command -v mate-terminal &>/dev/null; then
-        _launch mate-terminal -- bash -c "$cmd; $wait_key; exec bash"
+        _launch mate-terminal -- bash -c "$inner_script" _ "$@"
     elif command -v lxterminal &>/dev/null; then
-        _launch lxterminal -- bash -c "$cmd; $wait_key; exec bash"
+        _launch lxterminal -- bash -c "$inner_script" _ "$@"
     elif command -v qterminal &>/dev/null; then
-        _launch qterminal -- bash -c "$cmd; $wait_key; exec bash"
+        _launch qterminal -- bash -c "$inner_script" _ "$@"
     elif command -v deepin-terminal &>/dev/null; then
-        _launch deepin-terminal -- bash -c "$cmd; $wait_key; exec bash"
+        _launch deepin-terminal -- bash -c "$inner_script" _ "$@"
     elif command -v terminology &>/dev/null; then
-        _launch terminology -- bash -c "$cmd; $wait_key; exec bash"
+        _launch terminology -- bash -c "$inner_script" _ "$@"
     elif command -v ukui-terminal &>/dev/null; then
-        _launch ukui-terminal -- bash -c "$cmd; $wait_key; exec bash"
+        _launch ukui-terminal -- bash -c "$inner_script" _ "$@"
 
     # 2. Other popular terminal emulators
     elif command -v tilix &>/dev/null; then
-        _launch tilix -- bash -c "$cmd; $wait_key; exec bash"
+        _launch tilix -- bash -c "$inner_script" _ "$@"
     elif command -v alacritty &>/dev/null; then
-        _launch alacritty -- bash -c "$cmd; $wait_key; exec bash"
+        _launch alacritty -- bash -c "$inner_script" _ "$@"
     elif command -v kitty &>/dev/null; then
-        _launch kitty -- bash -c "$cmd; $wait_key; exec bash"
+        _launch kitty -- bash -c "$inner_script" _ "$@"
     elif command -v wezterm &>/dev/null; then
-        _launch wezterm start -- bash -c "$cmd; $wait_key; exec bash"
+        _launch wezterm start -- bash -c "$inner_script" _ "$@"
     elif command -v foot &>/dev/null; then
-        _launch foot -- bash -c "$cmd; $wait_key; exec bash"
+        _launch foot -- bash -c "$inner_script" _ "$@"
 
     # 3. Universal fallback
     elif command -v xterm &>/dev/null; then
-        _launch xterm -e "bash -c '$cmd; $wait_key; exec bash'"
+        _launch xterm -e bash -c "$inner_script" _ "$@"
     else
         notify-send -u critical "PKGBUILD Manager" \
             "$MSG_NO_TERMINAL"

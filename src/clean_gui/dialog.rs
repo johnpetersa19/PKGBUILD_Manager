@@ -2,14 +2,16 @@
 
 use adw::prelude::*;
 use gettextrs::gettext;
-use gtk::{glib, Button, Label, ProgressBar, Switch};
+use gtk::{glib, Button, Label, ProgressBar, Revealer, Switch};
+use std::cell::{Cell, RefCell};
 use std::path::{Path, PathBuf};
 use std::process::Stdio;
+use std::rc::Rc;
 use std::thread;
+use std::time::Duration;
 
 pub fn present(app: &adw::Application, target: String) {
     let target = resolve_target(&target);
-    let candidates = find_candidates(&target);
     let builder = crate::gui_blueprint::builder(include_str!(concat!(env!("OUT_DIR"), "/clean.ui")));
     let window: adw::ApplicationWindow = crate::gui_blueprint::object(&builder, "clean_window");
     let title: Label = crate::gui_blueprint::object(&builder, "clean_title");
@@ -18,6 +20,8 @@ pub fn present(app: &adw::Application, target: String) {
     let unlock_row: adw::ActionRow = crate::gui_blueprint::object(&builder, "unlock_row");
     let unlock: Switch = crate::gui_blueprint::object(&builder, "unlock_switch");
     let status: Label = crate::gui_blueprint::object(&builder, "clean_status");
+    let progress_revealer: Revealer =
+        crate::gui_blueprint::object(&builder, "clean_progress_revealer");
     let progress: ProgressBar = crate::gui_blueprint::object(&builder, "clean_progress");
     let cancel: Button = crate::gui_blueprint::object(&builder, "cancel_button");
     let clean: Button = crate::gui_blueprint::object(&builder, "clean_button");
@@ -26,35 +30,71 @@ pub fn present(app: &adw::Application, target: String) {
     window.set_title(Some(&gettext("Clean Everything")));
     title.set_label(&gettext("Files found for cleanup"));
     path_label.set_label(&target.to_string_lossy());
-    if candidates.is_empty() {
-        let row = adw::ActionRow::builder()
-            .title(&gettext("Nothing to clean"))
-            .subtitle(&gettext("No build artifacts were found."))
-            .build();
-        list.append(&row);
-    } else {
-        for candidate in &candidates {
-            let relative = candidate.strip_prefix(&target).unwrap_or(candidate);
-            let locked = contains_locked_entry(candidate);
-            let subtitle = if locked {
-                gettext("Contains protected files — permissions will be unlocked")
-            } else if candidate.is_dir() {
-                gettext("Directory and all its contents")
-            } else {
-                gettext("File")
-            };
-            let row = adw::ActionRow::builder()
-                .title(relative.to_string_lossy())
-                .subtitle(&subtitle)
-                .build();
-            row.add_prefix(&gtk::Image::from_icon_name(if locked {
-                "changes-prevent-symbolic"
-            } else {
-                "edit-delete-symbolic"
-            }));
-            list.append(&row);
+    unlock.set_sensitive(false);
+
+    let scanning_row = adw::ActionRow::builder()
+        .title(&gettext("Scanning build artifacts…"))
+        .build();
+    scanning_row.add_prefix(&adw::Spinner::new());
+    list.append(&scanning_row);
+
+    let has_candidates = Rc::new(Cell::new(false));
+    let (scan_tx, scan_rx) = async_channel::bounded::<Vec<(PathBuf, bool)>>(1);
+    let scan_target = target.clone();
+    thread::spawn(move || {
+        let candidates = find_candidates(&scan_target)
+            .into_iter()
+            .map(|candidate| {
+                let locked = contains_locked_entry(&candidate);
+                (candidate, locked)
+            })
+            .collect();
+        let _ = scan_tx.send_blocking(candidates);
+    });
+
+    glib::spawn_future_local(glib::clone!(
+        #[weak] list,
+        #[weak] scanning_row,
+        #[weak] unlock,
+        #[strong] has_candidates,
+        #[strong] target,
+        async move {
+            if let Ok(candidates) = scan_rx.recv().await {
+                list.remove(&scanning_row);
+                if candidates.is_empty() {
+                    let row = adw::ActionRow::builder()
+                        .title(&gettext("Nothing to clean"))
+                        .subtitle(&gettext("No build artifacts were found."))
+                        .build();
+                    list.append(&row);
+                } else {
+                    has_candidates.set(true);
+                    unlock.set_sensitive(true);
+                    for (candidate, locked) in &candidates {
+                        let relative = candidate.strip_prefix(&target).unwrap_or(candidate);
+                        let subtitle = if *locked {
+                            gettext("Contains protected files — permissions will be unlocked")
+                        } else if candidate.is_dir() {
+                            gettext("Directory and all its contents")
+                        } else {
+                            gettext("File")
+                        };
+                        let row = adw::ActionRow::builder()
+                            .title(relative.to_string_lossy())
+                            .subtitle(&subtitle)
+                            .build();
+                        row.add_prefix(&gtk::Image::from_icon_name(if *locked {
+                            "changes-prevent-symbolic"
+                        } else {
+                            "edit-delete-symbolic"
+                        }));
+                        list.append(&row);
+                    }
+                }
+            }
         }
-    }
+    ));
+
     unlock_row.set_title(&gettext("Unlock cleanup"));
     unlock_row.set_subtitle(&gettext("I reviewed the list and authorize permanent removal"));
     unlock_row.set_activatable_widget(Some(&unlock));
@@ -63,8 +103,9 @@ pub fn present(app: &adw::Application, target: String) {
 
     unlock.connect_state_set(glib::clone!(
         #[strong] clean,
+        #[strong] has_candidates,
         move |_, state| {
-            clean.set_sensitive(state && !candidates.is_empty());
+            clean.set_sensitive(state && has_candidates.get());
             glib::Propagation::Proceed
         }
     ));
@@ -76,15 +117,35 @@ pub fn present(app: &adw::Application, target: String) {
         #[weak] cancel,
         #[weak] unlock,
         #[weak] status,
+        #[weak] progress_revealer,
         #[weak] progress,
         #[strong] target,
         move |_| {
             clean.set_sensitive(false);
             cancel.set_sensitive(false);
             unlock.set_sensitive(false);
-            progress.set_visible(true);
+            progress_revealer.set_reveal_child(true);
             progress.pulse();
             status.set_label(&gettext("Unlocking protected files and cleaning…"));
+
+            let pulse_active = Rc::new(Cell::new(true));
+            let pulse_source: Rc<RefCell<Option<glib::SourceId>>> = Rc::new(RefCell::new(None));
+            let source_id = glib::timeout_add_local(
+                Duration::from_millis(80),
+                glib::clone!(
+                    #[weak] progress,
+                    #[strong] pulse_active,
+                    #[upgrade_or] glib::ControlFlow::Break,
+                    move || {
+                        if !pulse_active.get() {
+                            return glib::ControlFlow::Break;
+                        }
+                        progress.pulse();
+                        glib::ControlFlow::Continue
+                    }
+                ),
+            );
+            *pulse_source.borrow_mut() = Some(source_id);
 
             let (tx, rx) = async_channel::bounded::<Result<(), String>>(1);
             let path = target.clone();
@@ -108,18 +169,26 @@ pub fn present(app: &adw::Application, target: String) {
             });
 
             glib::spawn_future_local(async move {
-                match rx.recv().await {
+                let result = rx.recv().await;
+                pulse_active.set(false);
+                if let Some(id) = pulse_source.borrow_mut().take() {
+                    id.remove();
+                }
+                match result {
                     Ok(Ok(())) => {
                         progress.set_fraction(1.0);
                         status.set_label(&gettext("Everything was cleaned successfully."));
                         cancel.set_label(&gettext("Close"));
                     }
                     Ok(Err(error)) => {
-                        progress.set_visible(false);
+                        progress_revealer.set_reveal_child(false);
                         status.set_label(&format!("{}\n{}", gettext("Cleanup failed."), error));
                         cancel.set_label(&gettext("Close"));
                     }
-                    Err(error) => status.set_label(&error.to_string()),
+                    Err(error) => {
+                        progress_revealer.set_reveal_child(false);
+                        status.set_label(&error.to_string());
+                    }
                 }
                 cancel.set_sensitive(true);
                 window.present();

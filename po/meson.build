@@ -39,13 +39,18 @@ if xgettext.found() and msgcat.found()
     root_dir / 'src/actions/namcap.rs',
     root_dir / 'src/actions/shellcheck.rs',
     root_dir / 'src/actions/srcinfo.rs',
+    root_dir / 'src/actions/validate.rs',
     root_dir / 'src/config.rs',
     root_dir / 'src/main.rs',
     # GUI — aur_push_gui
     root_dir / 'src/aur_push_gui/aur_dialog.rs',
     root_dir / 'src/aur_push_gui/release_dialog.rs',
+    # GUI — clean_gui & main
+    root_dir / 'src/clean_gui/dialog.rs',
+    root_dir / 'src/gui/main.rs',
     # GUI — settings_gui
     root_dir / 'src/settings_gui/app.rs',
+    root_dir / 'src/settings_gui/config.rs',
   ]
 
   python_sources = [

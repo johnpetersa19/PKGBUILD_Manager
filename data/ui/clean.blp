@@ -55,8 +55,12 @@ Adw.ApplicationWindow clean_window {
         wrap: true;
       }
 
-      Gtk.ProgressBar clean_progress {
-        visible: false;
+      Gtk.Revealer clean_progress_revealer {
+        transition-type: slide_down;
+        transition-duration: 200;
+        reveal-child: false;
+
+        child: Gtk.ProgressBar clean_progress {};
       }
 
       Gtk.Box {

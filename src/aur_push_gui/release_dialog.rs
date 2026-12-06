@@ -14,16 +14,19 @@
  *   3. release  — select tag, title, release notes, attachments, publish
  */
 
+use crate::shared::{
+    detect_branch, detect_remote, list_branches, list_tags, ProgressPulse, StepRow,
+};
+use crate::win_state::{load as load_win_size, save as save_win_size};
 use adw::prelude::*;
 use adw::{ApplicationWindow, StatusPage};
 use gettextrs::gettext;
 use gtk::{
     glib, glib::clone, Align, Box as GBox, Button, CssProvider, Label, Orientation, PolicyType,
-    Popover, ProgressBar, ScrolledWindow, Spinner, Stack, StackTransitionType, TextView, WrapMode,
+    Popover, ProgressBar, Revealer, ScrolledWindow, Stack, StackTransitionType, TextView, WrapMode,
 };
 use std::cell::RefCell;
 use std::io::{BufRead, BufReader};
-use std::path::PathBuf;
 use std::process::Stdio;
 use std::rc::Rc;
 
@@ -74,55 +77,6 @@ impl Platform {
     fn supports_releases(self) -> bool {
         !matches!(self, Platform::Generic)
     }
-}
-
-// ── Persistence ───────────────────────────────────────────────────────────────
-
-fn state_path() -> PathBuf {
-    let base = std::env::var("XDG_CONFIG_HOME")
-        .map(PathBuf::from)
-        .unwrap_or_else(|_| {
-            let mut h = dirs::home_dir().unwrap_or_else(|| PathBuf::from("/tmp"));
-            h.push(".config");
-            h
-        });
-    base.join("pkgbuild-manager").join("window-state.json")
-}
-
-fn load_win_size(key: &str, dw: i32, dh: i32) -> (i32, i32) {
-    (|| -> Option<(i32, i32)> {
-        let text = std::fs::read_to_string(state_path()).ok()?;
-        let val: serde_json::Value = serde_json::from_str(&text).ok()?;
-        let o = val.get(key)?;
-        Some((
-            o.get("width")?.as_i64()? as i32,
-            o.get("height")?.as_i64()? as i32,
-        ))
-    })()
-    .unwrap_or((dw, dh))
-}
-
-fn save_win_size(key: &str, w: i32, h: i32) {
-    let path = state_path();
-    let mut obj: serde_json::Map<String, serde_json::Value> = (|| -> Option<_> {
-        let text = std::fs::read_to_string(&path).ok()?;
-        serde_json::from_str::<serde_json::Value>(&text)
-            .ok()?
-            .as_object()
-            .cloned()
-    })()
-    .unwrap_or_default();
-    obj.insert(
-        key.to_string(),
-        serde_json::json!({"width": w, "height": h}),
-    );
-    if let Some(p) = path.parent() {
-        let _ = std::fs::create_dir_all(p);
-    }
-    let _ = std::fs::write(
-        &path,
-        serde_json::to_string_pretty(&obj).unwrap_or_default(),
-    );
 }
 
 // ── CSS (same design as aur_dialog.rs + release-specific extras) ──────────────
@@ -192,76 +146,6 @@ const CSS: &str = "
 }
 ";
 
-// ── StepRow ───────────────────────────────────────────────────────────────────
-
-#[derive(Clone)]
-struct StepRow {
-    row: adw::ActionRow,
-    spinner: Spinner,
-    icon: Label,
-}
-
-impl StepRow {
-    fn new(title: &str) -> Self {
-        let builder =
-            crate::gui_blueprint::builder(include_str!(concat!(env!("OUT_DIR"), "/step-row.ui")));
-        let row: adw::ActionRow = crate::gui_blueprint::object(&builder, "step_row");
-        let spinner: Spinner = crate::gui_blueprint::object(&builder, "step_spinner");
-        let icon: Label = crate::gui_blueprint::object(&builder, "step_icon");
-        row.set_title(title);
-        StepRow { row, spinner, icon }
-    }
-    fn set_running(&self) {
-        self.row.remove_css_class("step-ok");
-        self.row.remove_css_class("step-error");
-        self.row.add_css_class("step-running");
-        self.icon.set_visible(false);
-        self.spinner.set_visible(true);
-        self.spinner.start();
-        self.row.set_subtitle("");
-    }
-    fn set_ok(&self) {
-        self.spinner.stop();
-        self.spinner.set_visible(false);
-        self.row.remove_css_class("step-running");
-        self.row.remove_css_class("step-error");
-        self.row.add_css_class("step-ok");
-        self.icon.set_label("✓");
-        self.icon.remove_css_class("icon-waiting");
-        self.icon.remove_css_class("icon-error");
-        self.icon.add_css_class("icon-ok");
-        self.icon.set_visible(true);
-    }
-    fn set_err(&self, detail: &str) {
-        self.spinner.stop();
-        self.spinner.set_visible(false);
-        self.row.remove_css_class("step-running");
-        self.row.remove_css_class("step-ok");
-        self.row.add_css_class("step-error");
-        self.icon.set_label("✗");
-        self.icon.remove_css_class("icon-waiting");
-        self.icon.remove_css_class("icon-ok");
-        self.icon.add_css_class("icon-error");
-        self.icon.set_visible(true);
-        if !detail.is_empty() {
-            self.row.set_subtitle(detail);
-        }
-    }
-    fn reset(&self) {
-        self.spinner.stop();
-        self.spinner.set_visible(false);
-        self.row.remove_css_class("step-running");
-        self.row.remove_css_class("step-ok");
-        self.row.remove_css_class("step-error");
-        self.icon.set_label("○");
-        self.icon.remove_css_class("icon-ok");
-        self.icon.remove_css_class("icon-error");
-        self.icon.add_css_class("icon-waiting");
-        self.icon.set_visible(true);
-        self.row.set_subtitle("");
-    }
-}
-
 // ── Worker messages ───────────────────────────────────────────────────────────
 
 #[derive(Debug)]
@@ -284,16 +168,19 @@ enum StepState {
 
 // ── Progress panel (reused across the 3 pages) ────────────────────────────────
 
+#[derive(Clone)]
 struct ProgressPanel {
     root: GBox,
     caption: Label,
     bar: ProgressBar,
     steps_group: adw::PreferencesGroup,
-    error_box: GBox,
+    error_revealer: Revealer,
     error_view: TextView,
+    status_revealer: Revealer,
     status_page: StatusPage,
     run_btn: Button,
     back_btn: Button,
+    pulse: ProgressPulse,
 }
 
 #[allow(dead_code)]
@@ -308,8 +195,11 @@ impl ProgressPanel {
         let bar = crate::gui_blueprint::object(&builder, "panel_progress");
         let steps_group: adw::PreferencesGroup =
             crate::gui_blueprint::object(&builder, "panel_steps");
-        let error_box = crate::gui_blueprint::object(&builder, "panel_errors");
+        let error_revealer: Revealer =
+            crate::gui_blueprint::object(&builder, "panel_errors_revealer");
         let error_view = crate::gui_blueprint::object(&builder, "panel_error_view");
+        let status_revealer: Revealer =
+            crate::gui_blueprint::object(&builder, "panel_status_revealer");
         let status_page = crate::gui_blueprint::object(&builder, "panel_status");
         let back_btn: Button = crate::gui_blueprint::object(&builder, "panel_back");
         let run_btn: Button = crate::gui_blueprint::object(&builder, "panel_run");
@@ -324,25 +214,28 @@ impl ProgressPanel {
             caption,
             bar,
             steps_group,
-            error_box,
+            error_revealer,
             error_view,
+            status_revealer,
             status_page,
             run_btn,
             back_btn,
+            pulse: ProgressPulse::new(),
         }
     }
 
     fn reset(&self) {
         self.error_view.buffer().set_text("");
-        self.error_box.set_visible(false);
-        self.status_page.set_visible(false);
+        self.error_revealer.set_reveal_child(false);
+        self.status_revealer.set_reveal_child(false);
         self.bar.set_fraction(0.0);
-        self.bar.pulse();
+        self.pulse.start(&self.bar);
         self.run_btn.set_sensitive(false);
         self.back_btn.set_sensitive(false);
     }
 
     fn finish(&self, ok: bool, success_title: &str) {
+        self.pulse.stop();
         self.run_btn.set_sensitive(true);
         self.back_btn.set_sensitive(true);
         if ok {
@@ -352,7 +245,7 @@ impl ProgressPanel {
                 .set_icon_name(Some("object-select-symbolic"));
             self.status_page.set_title(success_title);
             self.status_page.remove_css_class("error");
-            self.status_page.set_visible(true);
+            self.status_revealer.set_reveal_child(true);
         } else {
             self.bar.set_fraction(0.0);
             self.run_btn.set_label(&gettext("Try again"));
@@ -360,7 +253,7 @@ impl ProgressPanel {
                 .set_icon_name(Some("dialog-error-symbolic"));
             self.status_page.set_title(&gettext("Process failed"));
             self.status_page.add_css_class("error");
-            self.status_page.set_visible(true);
+            self.status_revealer.set_reveal_child(true);
         }
     }
 
@@ -368,7 +261,7 @@ impl ProgressPanel {
         let buf = self.error_view.buffer();
         let mut end = buf.end_iter();
         buf.insert(&mut end, &format!("{line}\n"));
-        self.error_box.set_visible(true);
+        self.error_revealer.set_reveal_child(true);
     }
 }
 
@@ -388,7 +281,6 @@ impl ReleaseWindow {
         );
 
         let platform = Platform::detect(&target);
-        let remote_url = detect_remote(&target);
         let win_title = match platform {
             Platform::GitHub => gettext("Push · Tags · Releases — GitHub"),
             Platform::GitLab => gettext("Push · Tags · Releases — GitLab"),
@@ -518,40 +410,19 @@ impl ReleaseWindow {
             .build();
         push_group.add(&push_msg);
 
-        // Branch picker
+        // Branch picker (populated asynchronously)
         let push_branch: Rc<adw::EntryRow> = Rc::new(
             adw::EntryRow::builder()
                 .title(&gettext("Branch"))
                 .show_apply_button(false)
                 .build(),
         );
-        {
-            let cur = detect_branch(&target);
-            push_branch.set_text(&cur);
-            let branches = list_branches(&target);
+        let push_pop_box: GBox = {
             let branch_builder = crate::gui_blueprint::builder(include_str!(concat!(
                 env!("OUT_DIR"),
                 "/branch-popover.ui"
             )));
             let pop_box: GBox = crate::gui_blueprint::object(&branch_builder, "branch_list");
-            for b in &branches {
-                let is_cur = b == &cur;
-                let pb = Button::builder()
-                    .label(b)
-                    .has_frame(false)
-                    .css_classes(if is_cur {
-                        vec!["branch-item".to_string(), "branch-item-current".to_string()]
-                    } else {
-                        vec!["branch-item".to_string()]
-                    })
-                    .build();
-                let bn = b.clone();
-                let ec = push_branch.clone();
-                pb.connect_clicked(move |_| {
-                    ec.set_text(&bn);
-                });
-                pop_box.append(&pb);
-            }
             let pop: Popover = crate::gui_blueprint::object(&branch_builder, "branch_popover");
             let pick: Button = crate::gui_blueprint::object(&branch_builder, "branch_button");
             pick.set_tooltip_text(Some(&gettext("Choose branch")));
@@ -564,24 +435,23 @@ impl ReleaseWindow {
             ));
             push_branch.add_suffix(&pick);
             push_group.add(&*push_branch);
-        }
+            pop_box
+        };
 
-        // Remote info row
-        if !remote_url.is_empty() {
-            let rem_row = adw::ActionRow::builder()
-                .title(&gettext("Remote"))
-                .subtitle(&remote_url)
-                .activatable(false)
-                .build();
-            let rem_icon = gtk::Image::builder()
-                .icon_name("network-server-symbolic")
-                .pixel_size(16)
-                .valign(Align::Center)
-                .css_classes(vec!["dim-label".to_string()])
-                .build();
-            rem_row.add_prefix(&rem_icon);
-            push_group.add(&rem_row);
-        }
+        // Remote info row (shown once background git probe completes)
+        let rem_row = adw::ActionRow::builder()
+            .title(&gettext("Remote"))
+            .activatable(false)
+            .visible(false)
+            .build();
+        let rem_icon = gtk::Image::builder()
+            .icon_name("network-server-symbolic")
+            .pixel_size(16)
+            .valign(Align::Center)
+            .css_classes(vec!["dim-label".to_string()])
+            .build();
+        rem_row.add_prefix(&rem_icon);
+        push_group.add(&rem_row);
 
         push_form.append(&push_group);
 
@@ -658,30 +528,15 @@ impl ReleaseWindow {
         let (push_tx, push_rx) = async_channel::unbounded::<Msg>();
         {
             let total = 4.0_f64;
-            let push_run_btn2 = push_panel.run_btn.clone();
-            let push_back_btn2 = push_panel.back_btn.clone();
-            let push_pbar = push_panel.bar.clone();
-            let push_ev = push_panel.error_view.clone();
-            let push_ebox = push_panel.error_box.clone();
-            let push_sp = push_panel.status_page.clone();
+            let push_panel_run = push_panel.clone();
 
-            push_run_btn2.connect_clicked(clone!(
+            push_panel.run_btn.connect_clicked(clone!(
                 #[strong]
                 push_running,
                 #[strong]
                 push_steps_rc,
                 #[strong]
-                push_run_btn2,
-                #[strong]
-                push_back_btn2,
-                #[strong]
-                push_pbar,
-                #[strong]
-                push_ev,
-                #[strong]
-                push_ebox,
-                #[strong]
-                push_sp,
+                push_panel_run,
                 #[strong]
                 push_done_st,
                 #[strong]
@@ -699,13 +554,7 @@ impl ReleaseWindow {
                     for (_, s) in push_steps_rc.iter() {
                         s.reset();
                     }
-                    push_ev.buffer().set_text("");
-                    push_ebox.set_visible(false);
-                    push_sp.set_visible(false);
-                    push_pbar.set_fraction(0.0);
-                    push_pbar.pulse();
-                    push_run_btn2.set_sensitive(false);
-                    push_back_btn2.set_sensitive(false);
+                    push_panel_run.reset();
 
                     let msg = push_msg.text().to_string();
                     let br = push_branch.text().to_string();
@@ -722,30 +571,14 @@ impl ReleaseWindow {
                 }
             ));
 
-            let push_run_btn3 = push_panel.run_btn.clone();
-            let push_back_btn3 = push_panel.back_btn.clone();
-            let push_pbar2 = push_panel.bar.clone();
-            let push_ev2 = push_panel.error_view.clone();
-            let push_ebox2 = push_panel.error_box.clone();
-            let push_sp2 = push_panel.status_page.clone();
-
+            let push_panel_msg = push_panel.clone();
             glib::spawn_future_local(clone!(
                 #[strong]
                 push_running,
                 #[strong]
                 push_steps_rc,
                 #[strong]
-                push_run_btn3,
-                #[strong]
-                push_back_btn3,
-                #[strong]
-                push_pbar2,
-                #[strong]
-                push_ev2,
-                #[strong]
-                push_ebox2,
-                #[strong]
-                push_sp2,
+                push_panel_msg,
                 #[strong]
                 push_done_st,
                 async move {
@@ -756,12 +589,7 @@ impl ReleaseWindow {
                             &push_running,
                             &push_done_st,
                             total,
-                            &push_pbar2,
-                            &push_ev2,
-                            &push_ebox2,
-                            &push_sp2,
-                            &push_run_btn3,
-                            &push_back_btn3,
+                            &push_panel_msg,
                             &gettext("Pushed successfully!"),
                         );
                     }
@@ -834,27 +662,12 @@ impl ReleaseWindow {
         new_tag_group.add(&push_style_row);
         tags_form.append(&new_tag_group);
 
-        // Existing tags list
-        let existing_tags = list_tags(&target);
-        if !existing_tags.is_empty() {
-            let exist_group = adw::PreferencesGroup::builder()
-                .title(&gettext("Existing Tags — click to prefill"))
-                .build();
-            for t in &existing_tags {
-                let trow = adw::ActionRow::builder()
-                    .title(t)
-                    .activatable(true)
-                    .css_classes(vec!["tag-row".to_string()])
-                    .build();
-                let tag_name_c = tag_name_row.clone();
-                let tv = t.clone();
-                trow.connect_activated(move |_| {
-                    tag_name_c.set_text(&tv);
-                });
-                exist_group.add(&trow);
-            }
-            tags_form.append(&exist_group);
-        }
+        // Existing tags list (populated asynchronously)
+        let exist_group = adw::PreferencesGroup::builder()
+            .title(&gettext("Existing Tags — click to prefill"))
+            .visible(false)
+            .build();
+        tags_form.append(&exist_group);
 
         let tags_form_btns = GBox::builder()
             .orientation(Orientation::Horizontal)
@@ -918,30 +731,15 @@ impl ReleaseWindow {
         let (tags_tx, tags_rx) = async_channel::unbounded::<Msg>();
         {
             let total = 2.0_f64;
-            let tags_run_btn2 = tags_panel.run_btn.clone();
-            let tags_back_btn2 = tags_panel.back_btn.clone();
-            let tags_pbar = tags_panel.bar.clone();
-            let tags_ev = tags_panel.error_view.clone();
-            let tags_ebox = tags_panel.error_box.clone();
-            let tags_sp = tags_panel.status_page.clone();
+            let tags_panel_run = tags_panel.clone();
 
-            tags_run_btn2.connect_clicked(clone!(
+            tags_panel.run_btn.connect_clicked(clone!(
                 #[strong]
                 tags_running,
                 #[strong]
                 tag_steps_rc,
                 #[strong]
-                tags_run_btn2,
-                #[strong]
-                tags_back_btn2,
-                #[strong]
-                tags_pbar,
-                #[strong]
-                tags_ev,
-                #[strong]
-                tags_ebox,
-                #[strong]
-                tags_sp,
+                tags_panel_run,
                 #[strong]
                 tags_done_st,
                 #[strong]
@@ -961,13 +759,7 @@ impl ReleaseWindow {
                     for (_, s) in tag_steps_rc.iter() {
                         s.reset();
                     }
-                    tags_ev.buffer().set_text("");
-                    tags_ebox.set_visible(false);
-                    tags_sp.set_visible(false);
-                    tags_pbar.set_fraction(0.0);
-                    tags_pbar.pulse();
-                    tags_run_btn2.set_sensitive(false);
-                    tags_back_btn2.set_sensitive(false);
+                    tags_panel_run.reset();
 
                     let name = tag_name_row.text().to_string();
                     let tmsg = tag_msg_row.text().to_string();
@@ -980,30 +772,14 @@ impl ReleaseWindow {
                 }
             ));
 
-            let tags_run_btn3 = tags_panel.run_btn.clone();
-            let tags_back_btn3 = tags_panel.back_btn.clone();
-            let tags_pbar2 = tags_panel.bar.clone();
-            let tags_ev2 = tags_panel.error_view.clone();
-            let tags_ebox2 = tags_panel.error_box.clone();
-            let tags_sp2 = tags_panel.status_page.clone();
-
+            let tags_panel_msg = tags_panel.clone();
             glib::spawn_future_local(clone!(
                 #[strong]
                 tags_running,
                 #[strong]
                 tag_steps_rc,
                 #[strong]
-                tags_run_btn3,
-                #[strong]
-                tags_back_btn3,
-                #[strong]
-                tags_pbar2,
-                #[strong]
-                tags_ev2,
-                #[strong]
-                tags_ebox2,
-                #[strong]
-                tags_sp2,
+                tags_panel_msg,
                 #[strong]
                 tags_done_st,
                 async move {
@@ -1014,12 +790,7 @@ impl ReleaseWindow {
                             &tags_running,
                             &tags_done_st,
                             total,
-                            &tags_pbar2,
-                            &tags_ev2,
-                            &tags_ebox2,
-                            &tags_sp2,
-                            &tags_run_btn3,
-                            &tags_back_btn3,
+                            &tags_panel_msg,
                             &gettext("Tag created and pushed!"),
                         );
                     }
@@ -1030,6 +801,13 @@ impl ReleaseWindow {
         // ═══════════════════════════════════════════════════════════════════════
         // PAGE 3 — RELEASE  (GitHub / GitLab / Codeberg only)
         // ═══════════════════════════════════════════════════════════════════════
+        let mut rel_init_widgets: Option<(
+            Rc<RefCell<Vec<String>>>,
+            adw::ComboRow,
+            Rc<adw::EntryRow>,
+            GBox,
+        )> = None;
+
         if platform.supports_releases() {
             let rel_outer = Stack::builder()
                 .transition_type(StackTransitionType::SlideLeftRight)
@@ -1069,13 +847,7 @@ impl ReleaseWindow {
                 .title(&gettext("Tag"))
                 .subtitle(&gettext("Select an existing tag or type below"))
                 .build();
-            let all_tags = list_tags(&target);
-            let tag_strings: Vec<&str> = all_tags.iter().map(String::as_str).collect();
-            let tag_model = gtk::StringList::new(&tag_strings);
-            rel_tag_row.set_model(Some(&tag_model));
-            if !all_tags.is_empty() {
-                rel_tag_row.set_selected(0);
-            }
+            let all_tags: Rc<RefCell<Vec<String>>> = Rc::new(RefCell::new(Vec::new()));
             rel_group.add(&rel_tag_row);
 
             let rel_tag_entry = adw::EntryRow::builder()
@@ -1090,33 +862,12 @@ impl ReleaseWindow {
                     .show_apply_button(false)
                     .build(),
             );
-            rel_branch_entry.set_text(&detect_branch(&target));
-            {
-                let branches = list_branches(&target);
+            let rel_pop_box: GBox = {
                 let branch_builder = crate::gui_blueprint::builder(include_str!(concat!(
                     env!("OUT_DIR"),
                     "/branch-popover.ui"
                 )));
                 let pop_box: GBox = crate::gui_blueprint::object(&branch_builder, "branch_list");
-                let cur = detect_branch(&target);
-                for b in &branches {
-                    let is_c = b == &cur;
-                    let pb = Button::builder()
-                        .label(b)
-                        .has_frame(false)
-                        .css_classes(if is_c {
-                            vec!["branch-item".to_string(), "branch-item-current".to_string()]
-                        } else {
-                            vec!["branch-item".to_string()]
-                        })
-                        .build();
-                    let bn = b.clone();
-                    let ec = rel_branch_entry.clone();
-                    pb.connect_clicked(move |_| {
-                        ec.set_text(&bn);
-                    });
-                    pop_box.append(&pb);
-                }
                 let pop: Popover = crate::gui_blueprint::object(&branch_builder, "branch_popover");
                 let pick: Button = crate::gui_blueprint::object(&branch_builder, "branch_button");
                 pick.set_tooltip_text(Some(&gettext("Choose branch")));
@@ -1129,7 +880,14 @@ impl ReleaseWindow {
                 ));
                 rel_branch_entry.add_suffix(&pick);
                 rel_group.add(&*rel_branch_entry);
-            }
+                pop_box
+            };
+            rel_init_widgets = Some((
+                all_tags.clone(),
+                rel_tag_row.clone(),
+                rel_branch_entry.clone(),
+                rel_pop_box.clone(),
+            ));
 
             let rel_title_row = adw::EntryRow::builder()
                 .title(&gettext("Release title  (e.g. PKGBUILD Manager 1.0.0)"))
@@ -1351,30 +1109,15 @@ impl ReleaseWindow {
                 _ => 0.0,
             };
 
-            let rel_run_btn2 = rel_panel.run_btn.clone();
-            let rel_back_btn2 = rel_panel.back_btn.clone();
-            let rel_pbar = rel_panel.bar.clone();
-            let rel_ev = rel_panel.error_view.clone();
-            let rel_ebox = rel_panel.error_box.clone();
-            let rel_sp = rel_panel.status_page.clone();
+            let rel_panel_run = rel_panel.clone();
 
-            rel_run_btn2.connect_clicked(clone!(
+            rel_panel.run_btn.connect_clicked(clone!(
                 #[strong]
                 rel_running,
                 #[strong]
                 rel_steps_rc,
                 #[strong]
-                rel_run_btn2,
-                #[strong]
-                rel_back_btn2,
-                #[strong]
-                rel_pbar,
-                #[strong]
-                rel_ev,
-                #[strong]
-                rel_ebox,
-                #[strong]
-                rel_sp,
+                rel_panel_run,
                 #[strong]
                 rel_done_st,
                 #[strong]
@@ -1400,20 +1143,14 @@ impl ReleaseWindow {
                     for (_, s) in rel_steps_rc.iter() {
                         s.reset();
                     }
-                    rel_ev.buffer().set_text("");
-                    rel_ebox.set_visible(false);
-                    rel_sp.set_visible(false);
-                    rel_pbar.set_fraction(0.0);
-                    rel_pbar.pulse();
-                    rel_run_btn2.set_sensitive(false);
-                    rel_back_btn2.set_sensitive(false);
+                    rel_panel_run.reset();
 
                     let tag_manual = rel_tag_entry.text().to_string();
                     let tag = if !tag_manual.is_empty() {
                         tag_manual
                     } else {
                         let idx = rel_tag_row.selected() as usize;
-                        all_tags.get(idx).cloned().unwrap_or_default()
+                        all_tags.borrow().get(idx).cloned().unwrap_or_default()
                     };
                     let title = rel_title_row.text().to_string();
                     let buf = notes_view.buffer();
@@ -1431,30 +1168,14 @@ impl ReleaseWindow {
                 }
             ));
 
-            let rel_run_btn3 = rel_panel.run_btn.clone();
-            let rel_back_btn3 = rel_panel.back_btn.clone();
-            let rel_pbar2 = rel_panel.bar.clone();
-            let rel_ev2 = rel_panel.error_view.clone();
-            let rel_ebox2 = rel_panel.error_box.clone();
-            let rel_sp2 = rel_panel.status_page.clone();
-
+            let rel_panel_msg = rel_panel.clone();
             glib::spawn_future_local(clone!(
                 #[strong]
                 rel_running,
                 #[strong]
                 rel_steps_rc,
                 #[strong]
-                rel_run_btn3,
-                #[strong]
-                rel_back_btn3,
-                #[strong]
-                rel_pbar2,
-                #[strong]
-                rel_ev2,
-                #[strong]
-                rel_ebox2,
-                #[strong]
-                rel_sp2,
+                rel_panel_msg,
                 #[strong]
                 rel_done_st,
                 async move {
@@ -1465,18 +1186,105 @@ impl ReleaseWindow {
                             &rel_running,
                             &rel_done_st,
                             total_rel,
-                            &rel_pbar2,
-                            &rel_ev2,
-                            &rel_ebox2,
-                            &rel_sp2,
-                            &rel_run_btn3,
-                            &rel_back_btn3,
+                            &rel_panel_msg,
                             &gettext("Release published!"),
                         );
                     }
                 }
             ));
         }
+
+        // ── Async Git metadata probe (remote, branches, tags) ─────────────────
+        let (git_tx, git_rx) =
+            async_channel::bounded::<(String, String, Vec<String>, Vec<String>)>(1);
+        let git_target = target.clone();
+        std::thread::spawn(move || {
+            let remote_url = detect_remote(&git_target);
+            let cur_branch = detect_branch(&git_target);
+            let branches = list_branches(&git_target);
+            let tags = list_tags(&git_target);
+            let _ = git_tx.send_blocking((remote_url, cur_branch, branches, tags));
+        });
+
+        let populate_branch_popover =
+            |pop_box: &GBox, entry: &Rc<adw::EntryRow>, branches: &[String], cur: &str| {
+                for b in branches {
+                    let is_cur = b == cur;
+                    let pb = Button::builder()
+                        .label(b)
+                        .has_frame(false)
+                        .css_classes(if is_cur {
+                            vec!["branch-item".to_string(), "branch-item-current".to_string()]
+                        } else {
+                            vec!["branch-item".to_string()]
+                        })
+                        .build();
+                    let bn = b.clone();
+                    let ec = entry.clone();
+                    pb.connect_clicked(move |_| {
+                        ec.set_text(&bn);
+                    });
+                    pop_box.append(&pb);
+                }
+            };
+
+        let push_branch_init = push_branch.clone();
+        let tag_name_init = tag_name_row.clone();
+        glib::spawn_future_local(clone!(
+            #[weak]
+            rem_row,
+            #[weak]
+            exist_group,
+            async move {
+                let Ok((remote_url, cur_branch, branches, tags)) = git_rx.recv().await else {
+                    return;
+                };
+
+                if push_branch_init.text().is_empty() {
+                    push_branch_init.set_text(&cur_branch);
+                }
+                populate_branch_popover(&push_pop_box, &push_branch_init, &branches, &cur_branch);
+
+                if !remote_url.is_empty() {
+                    rem_row.set_subtitle(&remote_url);
+                    rem_row.set_visible(true);
+                }
+
+                if !tags.is_empty() {
+                    for t in &tags {
+                        let trow = adw::ActionRow::builder()
+                            .title(t)
+                            .activatable(true)
+                            .css_classes(vec!["tag-row".to_string()])
+                            .build();
+                        let tag_name_c = tag_name_init.clone();
+                        let tv = t.clone();
+                        trow.connect_activated(move |_| {
+                            tag_name_c.set_text(&tv);
+                        });
+                        exist_group.add(&trow);
+                    }
+                    exist_group.set_visible(true);
+                }
+
+                if let Some((all_tags_rc, rel_tag_row, rel_branch_entry, rel_pop_box)) =
+                    rel_init_widgets
+                {
+                    if rel_branch_entry.text().is_empty() {
+                        rel_branch_entry.set_text(&cur_branch);
+                    }
+                    populate_branch_popover(&rel_pop_box, &rel_branch_entry, &branches, &cur_branch);
+
+                    let tag_strings: Vec<&str> = tags.iter().map(String::as_str).collect();
+                    let tag_model = gtk::StringList::new(&tag_strings);
+                    rel_tag_row.set_model(Some(&tag_model));
+                    if !tags.is_empty() {
+                        rel_tag_row.set_selected(0);
+                    }
+                    *all_tags_rc.borrow_mut() = tags;
+                }
+            }
+        ));
 
         // ── Default page ──────────────────────────────────────────────────────
         content_stack.set_visible_child_name("push");
@@ -1494,22 +1302,14 @@ fn handle_msg(
     running: &Rc<RefCell<bool>>,
     done_count: &Rc<RefCell<u32>>,
     total: f64,
-    bar: &ProgressBar,
-    ev: &TextView,
-    ebox: &GBox,
-    sp: &StatusPage,
-    run_btn: &Button,
-    back_btn: &Button,
+    panel: &ProgressPanel,
     success_msg: &str,
 ) {
     match msg {
         Msg::Log(line) => {
             let clean = line.trim();
             if !clean.is_empty() {
-                let buf = ev.buffer();
-                let mut end = buf.end_iter();
-                buf.insert(&mut end, &format!("{clean}\n"));
-                ebox.set_visible(true);
+                panel.append_log(clean);
             }
         }
         Msg::Step { key, state, detail } => {
@@ -1518,14 +1318,18 @@ fn handle_msg(
                     match state {
                         StepState::Start => {
                             step.set_running();
-                            bar.pulse();
+                            panel.pulse.start(&panel.bar);
                         }
                         StepState::Ok => {
+                            panel.pulse.stop();
                             step.set_ok();
                             *done_count.borrow_mut() += 1;
-                            bar.set_fraction((*done_count.borrow() as f64 / total).min(1.0));
+                            panel
+                                .bar
+                                .set_fraction((*done_count.borrow() as f64 / total).min(1.0));
                         }
                         StepState::Error => {
+                            panel.pulse.stop();
                             step.set_err(&detail);
                         }
                     }
@@ -1535,85 +1339,9 @@ fn handle_msg(
         }
         Msg::Done(ok) => {
             *running.borrow_mut() = false;
-            run_btn.set_sensitive(true);
-            back_btn.set_sensitive(true);
-            if ok {
-                bar.set_fraction(1.0);
-                run_btn.set_label(&gettext("Run again"));
-                sp.set_icon_name(Some("object-select-symbolic"));
-                sp.set_title(success_msg);
-                sp.remove_css_class("error");
-                sp.set_visible(true);
-            } else {
-                bar.set_fraction(0.0);
-                run_btn.set_label(&gettext("Try again"));
-                sp.set_icon_name(Some("dialog-error-symbolic"));
-                sp.set_title(&gettext("Process failed"));
-                sp.add_css_class("error");
-                sp.set_visible(true);
-            }
+            panel.finish(ok, success_msg);
         }
     }
-}
-
-// ── Helpers ───────────────────────────────────────────────────────────────────
-
-fn detect_branch(path: &str) -> String {
-    crate::host::command("git")
-        .args(["rev-parse", "--abbrev-ref", "HEAD"])
-        .current_dir(path)
-        .output()
-        .ok()
-        .and_then(|o| String::from_utf8(o.stdout).ok())
-        .map(|s| s.trim().to_string())
-        .filter(|s| !s.is_empty())
-        .unwrap_or_else(|| "main".to_string())
-}
-
-fn list_branches(path: &str) -> Vec<String> {
-    crate::host::command("git")
-        .args(["branch", "--format=%(refname:short)"])
-        .current_dir(path)
-        .output()
-        .ok()
-        .and_then(|o| String::from_utf8(o.stdout).ok())
-        .map(|s| {
-            s.lines()
-                .map(str::trim)
-                .filter(|l| !l.is_empty())
-                .map(str::to_string)
-                .collect()
-        })
-        .unwrap_or_default()
-}
-
-fn list_tags(path: &str) -> Vec<String> {
-    crate::host::command("git")
-        .args(["tag", "--sort=-creatordate"])
-        .current_dir(path)
-        .output()
-        .ok()
-        .and_then(|o| String::from_utf8(o.stdout).ok())
-        .map(|s| {
-            s.lines()
-                .map(str::trim)
-                .filter(|l| !l.is_empty())
-                .map(str::to_string)
-                .collect()
-        })
-        .unwrap_or_default()
-}
-
-fn detect_remote(path: &str) -> String {
-    crate::host::command("git")
-        .args(["remote", "get-url", "origin"])
-        .current_dir(path)
-        .output()
-        .ok()
-        .and_then(|o| String::from_utf8(o.stdout).ok())
-        .map(|s| s.trim().to_string())
-        .filter(|s| !s.is_empty())
-        .unwrap_or_default()
 }
 
 // ── Workers ───────────────────────────────────────────────────────────────────
@@ -1622,7 +1350,7 @@ fn git_run(target: &str, args: &[&str], tx: &async_channel::Sender<Msg>) -> bool
     let mut child = match crate::host::command("git")
         .args(args)
         .current_dir(target)
-        .stdout(Stdio::piped())
+        .stdout(Stdio::null())
         .stderr(Stdio::piped())
         .spawn()
     {
@@ -1813,45 +1541,69 @@ fn run_release_worker(
             run_cli("glab", &args_ref, target, &tx)
         }
         Platform::Codeberg => {
-            let remote = detect_remote(target);
-            let (owner, repo) = parse_owner_repo(&remote);
-            if owner.is_empty() || repo.is_empty() {
+            if let Ok(token) = std::env::var("CODEBERG_TOKEN").map(|t| t.trim().to_string()) {
+                if token.is_empty() {
+                    let _ = tx.send_blocking(Msg::Log(gettext(
+                        "CODEBERG_TOKEN environment variable is not set.",
+                    )));
+                    false
+                } else {
+                    let remote = detect_remote(target);
+                    let (owner, repo) = parse_owner_repo(&remote);
+                    if owner.is_empty() || repo.is_empty() {
+                        let _ = tx.send_blocking(Msg::Log(gettext(
+                            "Could not parse owner/repo from remote URL.",
+                        )));
+                        false
+                    } else {
+                        let api_url = format!(
+                            "https://codeberg.org/api/v1/repos/{}/{}/releases",
+                            owner, repo
+                        );
+                        let body = serde_json::json!({
+                            "tag_name":         tag_name,
+                            "name":             rel_title,
+                            "body":             notes,
+                            "target_commitish": branch,
+                            "draft":            false,
+                            "prerelease":       false,
+                        })
+                        .to_string();
+                        // Pass Authorization via stdin (`-K -`) so the token is never
+                        // exposed in `/proc/<pid>/cmdline`.
+                        let escaped_token = token.replace('\\', "\\\\").replace('"', "\\\"");
+                        let curl_cfg =
+                            format!("header = \"Authorization: token {escaped_token}\"\n");
+                        let curl_args = [
+                            "-sS",
+                            "-f",
+                            "-o",
+                            "/dev/null",
+                            "-K",
+                            "-",
+                            "-X",
+                            "POST",
+                            "-H",
+                            "Content-Type: application/json",
+                            "-d",
+                            &body,
+                            &api_url,
+                        ];
+                        run_cli_with_stdin(
+                            "curl",
+                            &curl_args,
+                            Some(curl_cfg.as_bytes()),
+                            target,
+                            &tx,
+                        )
+                    }
+                }
+            } else {
                 let _ = tx.send_blocking(Msg::Log(gettext(
-                    "Could not parse owner/repo from remote URL.",
+                    "CODEBERG_TOKEN environment variable is not set.",
                 )));
-                let _ = tx.send_blocking(Msg::Done(false));
-                return;
+                false
             }
-            let api_url = format!(
-                "https://codeberg.org/api/v1/repos/{}/{}/releases",
-                owner, repo
-            );
-            let body = serde_json::json!({
-                "tag_name":         tag_name,
-                "name":             rel_title,
-                "body":             notes,
-                "target_commitish": branch,
-                "draft":            false,
-                "prerelease":       false,
-            })
-            .to_string();
-            let curl_args = [
-                "-s",
-                "-o",
-                "/dev/null",
-                "-w",
-                "%{http_code}",
-                "-X",
-                "POST",
-                "-H",
-                "Content-Type: application/json",
-                "-H",
-                "Authorization: token $CODEBERG_TOKEN",
-                "-d",
-                &body,
-                &api_url,
-            ];
-            run_cli("curl", &curl_args, target, &tx)
         }
         Platform::Generic => true,
     };
@@ -1878,13 +1630,29 @@ fn run_release_worker(
 }
 
 fn run_cli(cmd: &str, args: &[&str], cwd: &str, tx: &async_channel::Sender<Msg>) -> bool {
-    let mut child = match crate::host::command(cmd)
+    run_cli_with_stdin(cmd, args, None, cwd, tx)
+}
+
+fn run_cli_with_stdin(
+    cmd: &str,
+    args: &[&str],
+    stdin_data: Option<&[u8]>,
+    cwd: &str,
+    tx: &async_channel::Sender<Msg>,
+) -> bool {
+    use std::io::Write;
+
+    let mut command = crate::host::command(cmd);
+    command
         .args(args)
         .current_dir(cwd)
         .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()
-    {
+        .stderr(Stdio::piped());
+    if stdin_data.is_some() {
+        command.stdin(Stdio::piped());
+    }
+
+    let mut child = match command.spawn() {
         Ok(c) => c,
         Err(e) => {
             let message = gettext(
@@ -1896,16 +1664,30 @@ fn run_cli(cmd: &str, args: &[&str], cwd: &str, tx: &async_channel::Sender<Msg>)
             return false;
         }
     };
-    if let Some(stdout) = child.stdout.take() {
-        for line in BufReader::new(stdout).lines().map_while(Result::ok) {
-            let _ = tx.send_blocking(Msg::Log(line));
+
+    if let Some(data) = stdin_data {
+        if let Some(mut stdin) = child.stdin.take() {
+            let _ = stdin.write_all(data);
         }
     }
-    if let Some(stderr) = child.stderr.take() {
-        for line in BufReader::new(stderr).lines().map_while(Result::ok) {
-            let _ = tx.send_blocking(Msg::Log(line));
+
+    let stdout = child.stdout.take();
+    let stderr = child.stderr.take();
+    std::thread::scope(|s| {
+        if let Some(stderr) = stderr {
+            s.spawn(|| {
+                for line in BufReader::new(stderr).lines().map_while(Result::ok) {
+                    let _ = tx.send_blocking(Msg::Log(line));
+                }
+            });
         }
-    }
+        if let Some(stdout) = stdout {
+            for line in BufReader::new(stdout).lines().map_while(Result::ok) {
+                let _ = tx.send_blocking(Msg::Log(line));
+            }
+        }
+    });
+
     child.wait().map(|s| s.success()).unwrap_or(false)
 }
 

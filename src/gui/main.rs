@@ -12,6 +12,8 @@ mod release_dialog;
 mod settings_app;
 #[path = "../aur_push_gui/win_state.rs"]
 mod win_state;
+#[path = "../aur_push_gui/shared.rs"]
+mod shared;
 #[path = "../host.rs"]
 mod host;
 #[path = "../gui_blueprint.rs"]

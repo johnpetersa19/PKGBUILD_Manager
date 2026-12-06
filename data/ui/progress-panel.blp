@@ -18,38 +18,48 @@ Gtk.Box progress_panel {
     styles ["progress-bar-box"]
   }
   Adw.PreferencesGroup panel_steps { title: _("Steps"); }
-  Gtk.Box panel_errors {
-    orientation: vertical;
-    spacing: 6;
-    visible: false;
-    styles ["error-box"]
+  Gtk.Revealer panel_errors_revealer {
+    transition-type: slide_down;
+    transition-duration: 200;
+    reveal-child: false;
 
-    Gtk.Label panel_error_title {
-      label: _("Errors");
-      halign: start;
-      styles ["error-title"]
-    }
-    Gtk.ScrolledWindow {
-      hscrollbar-policy: never;
-      vscrollbar-policy: automatic;
-      max-content-height: 160;
-      propagate-natural-height: true;
-      child: Gtk.TextView panel_error_view {
-        editable: false;
-        cursor-visible: false;
-        wrap-mode: word_char;
-        monospace: true;
-        left-margin: 4;
-        right-margin: 4;
-        top-margin: 4;
-        bottom-margin: 4;
-        styles ["error-body"]
-      };
-    }
+    child: Gtk.Box panel_errors {
+      orientation: vertical;
+      spacing: 6;
+      styles ["error-box"]
+
+      Gtk.Label panel_error_title {
+        label: _("Errors");
+        halign: start;
+        styles ["error-title"]
+      }
+      Gtk.ScrolledWindow {
+        hscrollbar-policy: never;
+        vscrollbar-policy: automatic;
+        max-content-height: 160;
+        propagate-natural-height: true;
+        child: Gtk.TextView panel_error_view {
+          editable: false;
+          cursor-visible: false;
+          wrap-mode: word_char;
+          monospace: true;
+          left-margin: 4;
+          right-margin: 4;
+          top-margin: 4;
+          bottom-margin: 4;
+          styles ["error-body"]
+        };
+      }
+    };
   }
-  Adw.StatusPage panel_status {
-    icon-name: "object-select-symbolic";
-    visible: false;
+  Gtk.Revealer panel_status_revealer {
+    transition-type: slide_down;
+    transition-duration: 220;
+    reveal-child: false;
+
+    child: Adw.StatusPage panel_status {
+      icon-name: "object-select-symbolic";
+    };
   }
   Gtk.Box {
     orientation: horizontal;

@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: pkgbuild_manager 2.5.3\n"
+"Project-Id-Version: pkgbuild_manager 2.6.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-07 17:01-0300\n"
+"POT-Creation-Date: 2026-12-05 22:50-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,1758 +17,1765 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/aur_push.rs:39
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/aur_push.rs:39
 msgid ""
 "Warning: the commit was pushed to the AUR but the tag could not be pushed."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/aur_push.rs:42
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/aur_push.rs:42
 msgid "The tag exists locally only. This is an inconsistent state."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/aur_push.rs:45
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/aur_push.rs:45
 msgid "Once the network issue is resolved, push the tag manually with:"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/aur_push.rs:48
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/aur_push.rs:48
 msgid "original error"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/aur_push.rs:87
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/aur_push.rs:87
 msgid ""
 "Note: nothing to commit or commit failed \\u{2014} continuing with push."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/aur_push.rs:91
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/aur_push.rs:91
 msgid "git commit failed"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/aur_push.rs:150
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/aur_push.rs:150
 msgid "Note: push to origin/master failed"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/aur_push.rs:152
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/aur_push.rs:152
 msgid "Attempting simple 'git push'..."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/checksums.rs:14
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/checksums.rs:14
 msgid "updpkgsums not found. Install it with: sudo pacman -S pacman-contrib"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/checksums.rs:39
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/checksums.rs:39
 msgid "makepkg not found. Install it with: sudo pacman -S pacman"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/checksums.rs:45
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/checksums.rs:45
 msgid "failed to spawn makepkg"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/checksums.rs:55
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/checksums.rs:55
 msgid "makepkg -g failed:"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/clean.rs:25
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/clean.rs:25
 msgid "could not remove"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/clean.rs:47
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/clean.rs:47
 msgid "Removing src/ pkg/ and compiled packages in"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/clean.rs:59
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/clean.rs:59
 msgid "Skipped Git-tracked source directory"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/clean.rs:65
-#: /home/john/PKGBUILD_Manager/po/../src/actions/clean.rs:93
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/clean.rs:65
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/clean.rs:93
 msgid "Removed"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/clean.rs:83
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/clean.rs:83
 msgid "Warning: could not determine pkgname — removing all .pkg.tar.* files:"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/clean.rs:118
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/clean.rs:118
 msgid "Removed bare-repo cache"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/clean.rs:125
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/clean.rs:125
 msgid "Removed build directory"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/mod.rs:28
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/mod.rs:28
 msgid "failed to canonicalize path"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/mod.rs:37
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/mod.rs:37
 msgid "Failed to resolve parent directory"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/mod.rs:44
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/mod.rs:44
 msgid "Directory does not exist"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/mod.rs:52
-#: /home/john/PKGBUILD_Manager/po/../src/actions/mod.rs:205
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/mod.rs:52
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/mod.rs:205
 msgid "No PKGBUILD found in directory"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/mod.rs:78
-#: /home/john/PKGBUILD_Manager/po/../src/actions/mod.rs:126
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/mod.rs:78
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/mod.rs:126
 msgid "failed to spawn command"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/mod.rs:88
-#: /home/john/PKGBUILD_Manager/po/../src/actions/mod.rs:135
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/mod.rs:88
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/mod.rs:135
 msgid "command failed"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/mod.rs:90
-#: /home/john/PKGBUILD_Manager/po/../src/actions/mod.rs:136
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/mod.rs:90
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/mod.rs:136
 msgid "with status"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/mod.rs:146
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/mod.rs:146
 msgid "HOME environment variable is not set"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/mod.rs:152
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/mod.rs:152
 msgid "failed to create makepkg build directory"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/mod.rs:210
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/mod.rs:210
 msgid ">>> Regenerating .SRCINFO in"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/mod.rs:219
-#: /home/john/PKGBUILD_Manager/po/../src/actions/validate.rs:49
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/mod.rs:219
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/validate.rs:49
 msgid "failed to run makepkg --printsrcinfo"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/mod.rs:227
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/mod.rs:227
 msgid "makepkg --printsrcinfo failed"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/mod.rs:235
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/mod.rs:235
 msgid "failed to write .SRCINFO"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/mod.rs:257
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/mod.rs:257
 msgid "HOME env var not set"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/mod.rs:274
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/mod.rs:274
 msgid "error log"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/mod.rs:280
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/mod.rs:280
 msgid "PKGBUILD directory"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/mod.rs:283
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/mod.rs:283
 msgid "Timestamp (UTC)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/mod.rs:285
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/mod.rs:285
 msgid "output"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/namcap.rs:60
-#: /home/john/PKGBUILD_Manager/po/../src/actions/shellcheck.rs:64
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/namcap.rs:60
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/shellcheck.rs:64
 msgid "Error log written to"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/namcap.rs:65
-#: /home/john/PKGBUILD_Manager/po/../src/actions/shellcheck.rs:69
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/namcap.rs:65
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/shellcheck.rs:69
 msgid "Warning: could not write error log"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/namcap.rs:74
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/namcap.rs:74
 msgid "namcap reported errors"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/namcap.rs:77
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/namcap.rs:77
 msgid "error"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/namcap.rs:79
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/namcap.rs:79
 msgid "errors"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/namcap.rs:87
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/namcap.rs:87
 msgid "namcap failed with status"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/shellcheck.rs:35
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/shellcheck.rs:35
 msgid "shellcheck not found. Install it with: sudo pacman -S shellcheck"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/shellcheck.rs:41
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/shellcheck.rs:41
 msgid "Failed to run shellcheck"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/shellcheck.rs:76
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/shellcheck.rs:76
 msgid "shellcheck found issues (see log above)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/validate.rs:22
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/validate.rs:22
 msgid "failed to spawn"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/validate.rs:27
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:1237
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1700
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/validate.rs:27
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:1064
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1428
 msgid "failed"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/validate.rs:41
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/validate.rs:41
 msgid "Validating PKGBUILD syntax (makepkg --printsrcinfo)…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/validate.rs:61
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/validate.rs:61
 msgid "PKGBUILD syntax OK"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/validate.rs:64
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/validate.rs:64
 msgid "PKGBUILD has syntax errors"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/validate.rs:79
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/validate.rs:79
 msgid "Parsing PKGBUILD variables (makepkg --nobuild --noextract)…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/validate.rs:88
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/validate.rs:88
 msgid "Verifying source checksums (makepkg --verifysource)…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/validate.rs:97
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/validate.rs:97
 msgid "Checking declared dependencies (makepkg --syncdeps --nobuild)…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/validate.rs:110
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/validate.rs:110
 msgid "validate-offline: PKGBUILD full offline check"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/validate.rs:121
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/validate.rs:121
 msgid "All offline checks passed."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/validate.rs:126
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/validate.rs:126
 msgid "check(s) failed"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/actions/validate.rs:140
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/actions/validate.rs:140
 msgid "validate check(s) failed"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:325
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:362
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:74
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:211
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:248
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:74
 msgid "Push to AUR"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:326
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:212
 msgid "Push to GitHub"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:327
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:213
 msgid "Push to GitLab"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:328
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:214
 msgid "Push to Codeberg"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:329
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:215
 msgid "Push to Git Remote"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:330
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:216
 msgid "Push — Unknown Repository"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:350
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:505
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:236
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:397
 msgid "Step 1 of 2 — Review commit information"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:353
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:239
 msgid "Step 2 of 2 — Sending changes to AUR"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:354
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:240
 msgid "Step 2 of 2 — Sending changes to GitHub"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:355
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:241
 msgid "Step 2 of 2 — Sending changes to GitLab"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:356
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:242
 msgid "Step 2 of 2 — Sending changes to Codeberg"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:357
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:615
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:243
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:485
 msgid "Step 2 of 2 — Sending changes to remote"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:361
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:247
 msgid "Push + Tag to AUR"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:363
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:249
 msgid "Commit + Tag → GitHub"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:364
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:250
 msgid "Commit & Push → GitHub"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:365
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:251
 msgid "Commit + Tag → GitLab"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:366
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:252
 msgid "Commit & Push → GitLab"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:367
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:253
 msgid "Commit + Tag → Codeberg"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:368
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:254
 msgid "Commit & Push → Codeberg"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:369
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:255
 msgid "Commit + Tag + Push"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:370
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:610
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:256
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:480
 msgid "Commit & Push"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:371
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:451
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:257
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:343
 msgid "Push"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:374
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:260
 msgid "Pushed to AUR!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:375
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:261
 msgid "Pushed to GitHub!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:376
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:262
 msgid "Pushed to GitLab!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:377
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:263
 msgid "Pushed to Codeberg!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:378
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:264
 msgid "Pushed to remote!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:434
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:308
 msgid "Not a recognised repository"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:436
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:310
 msgid ""
 "The selected folder does not appear to be a Git repository.\n"
 "                         Make sure you select a folder that contains a .git "
 "directory."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:482
-msgid "⚠ SSH key not loaded"
-msgstr ""
-
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:484
-msgid "⚠ HTTPS credentials not configured"
-msgstr ""
-
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:494
-msgid ""
-"No SSH key was found in ssh-agent for this remote.\n"
-"                     Run the command below before pushing:\n"
-"\n"
-"                     ssh-add ~/.ssh/id_ed25519\n"
-"\n"
-"                     If you use a different key, replace the path "
-"accordingly.\n"
-"                     You can also start the agent with: eval $(ssh-agent -s)"
-msgstr ""
-
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:502
-msgid ""
-"No Git credential helper is configured for HTTPS authentication.\n"
-"                     To store credentials, run one of the following "
-"commands:\n"
-"\n"
-"                     git config --global credential.helper store\n"
-"                     git config --global credential.helper cache\n"
-"\n"
-"                     Or use libsecret (GNOME Keyring):\n"
-"                     git config --global credential.helper /usr/lib/git-core/"
-"git-credential-libsecret"
-msgstr ""
-
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:530
-msgid "SSH key loaded — ready to push"
-msgstr ""
-
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:532
-msgid "HTTPS credentials configured — ready to push"
-msgstr ""
-
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:545
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:512
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:351
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:404
 msgid "Commit"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:550
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:356
 msgid "Message"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:557
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:363
 msgid "Tag version  (e.g. 1.2.3-1)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:568
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:524
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:374
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:416
 msgid "Branch"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:603
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:557
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1122
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:390
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:428
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:873
 msgid "Choose branch"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:617
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:572
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:403
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:443
 msgid "Remote"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:646
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:595
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:449
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:465
 msgid "Continue to Push"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:653
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:485
+msgid "⚠ SSH key not loaded"
+msgstr ""
+
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:487
+msgid "⚠ HTTPS credentials not configured"
+msgstr ""
+
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:496
+msgid ""
+"No SSH key was found in ssh-agent for this remote.\n"
+"                             Run the command below before pushing:\n"
+"\n"
+"                             ssh-add ~/.ssh/id_ed25519\n"
+"\n"
+"                             If you use a different key, replace the path "
+"accordingly.\n"
+"                             You can also start the agent with: eval $(ssh-"
+"agent -s)"
+msgstr ""
+
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:504
+msgid ""
+"No Git credential helper is configured for HTTPS authentication.\n"
+"                             To store credentials, run one of the following "
+"commands:\n"
+"\n"
+"                             git config --global credential.helper store\n"
+"                             git config --global credential.helper cache\n"
+"\n"
+"                             Or use libsecret (GNOME Keyring):\n"
+"                             git config --global credential.helper /usr/lib/"
+"git-core/git-credential-libsecret"
+msgstr ""
+
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:530
+msgid "SSH key loaded — ready to push"
+msgstr ""
+
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:532
+msgid "HTTPS credentials configured — ready to push"
+msgstr ""
+
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:547
 msgid "Configure SSH authentication before pushing"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:655
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:549
 msgid "Configure HTTPS credentials before pushing"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:661
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:600
 msgid "Form"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:682
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:316
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:621
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:206
 msgid "Steps"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:686
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:625
 msgid "Regenerating .SRCINFO"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:687
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:717
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:626
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:656
 msgid "Checking repository status"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:688
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:627
 msgid "Staging PKGBUILD and .SRCINFO"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:689
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:719
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:628
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:658
 msgid "Creating commit"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:690
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:629
 msgid "Pushing to AUR"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:691
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:721
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:630
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:660
 msgid "Creating version tag"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:692
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:631
 msgid "Pushing tags"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:718
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:657
 msgid "Staging all changes"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:720
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:659
 msgid "Pushing to remote"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:722
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:661
 msgid "Pushing tags to remote"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:754
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:318
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:696
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:208
 msgid "⚠️ Errors found"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:755
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:319
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:697
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:209
 msgid "Back"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:758
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:700
 msgid "Progress"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:937
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:889
 msgid "Push again"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:944
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:358
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1549
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:896
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:251
 msgid "Try again"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:946
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:361
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1551
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:898
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:254
 msgid "Process failed"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:1101
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:922
 msgid "No target directory provided."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:1125
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:946
 msgid "Failed to start pkgbuild_manager"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:1126
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:947
 msgid "Make sure it is installed and in PATH."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:1193
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:1020
 msgid "failed to start"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:1216
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1684
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:1043
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1412
 msgid "git add failed"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:1225
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1676
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:1052
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1404
 msgid "Update"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:1228
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:1055
 msgid "git commit failed (nothing to commit?)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:1250
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1721
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:1077
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1449
 msgid "Version"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:1254
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1728
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:1081
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1456
 msgid "git tag failed"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:1262
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/aur_dialog.rs:1089
 msgid "git push --tags failed"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:350
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1542
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:243
 msgid "Run again"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:393
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:285
 msgid "Push · Tags · Releases — GitHub"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:394
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:286
 msgid "Push · Tags · Releases — GitLab"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:395
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:287
 msgid "Push · Tags · Releases — Codeberg"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:396
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:288
 msgid "Push · Tags — Git Remote"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:457
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:349
 msgid "Tags"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:468
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1065
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:360
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:843
 msgid "Release"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:516
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:408
 msgid "Commit message"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:765
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:593
 msgid "Pushed successfully!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:799
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:627
 msgid "Step 1 of 2 — Create and push an annotated tag"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:807
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:635
 msgid "New Tag"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:811
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:639
 msgid "Tag name  (e.g. v1.0.0)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:817
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:645
 msgid "Tag message  (e.g. Version 1.0.0)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:824
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:652
 msgid "Push style"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:827
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:655
 msgid "Push this tag only  (git push origin <tag>)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:828
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:656
 msgid "Push all tags       (git push --tags)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:841
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:667
 msgid "Existing Tags — click to prefill"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:866
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:679
 msgid "Continue to Tag Push"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:879
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:692
 msgid "Create & Push Tag"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:882
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:695
 msgid "Step 2 of 2 — Creating and pushing tag"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1023
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:794
 msgid "Tag created and pushed!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1058
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:836
 msgid "Step 1 of 2 — Fill release information"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1069
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:847
 msgid "Tag"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1070
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:848
 msgid "Select an existing tag or type below"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1082
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:854
 msgid "Or type a new tag  (e.g. v1.0.0)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1089
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:861
 msgid "Target branch"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1135
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:893
 msgid "Release title  (e.g. PKGBUILD Manager 1.0.0)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1142
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:900
 msgid "Release Notes (Markdown)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1180
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:938
 msgid "Attachments (optional)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1186
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:944
 msgid "Add attachment"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1274
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1032
 msgid "Continue to Publish"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1288
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1046
 msgid "Step 2 of 2 — Publishing release via GitHub CLI"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1289
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1047
 msgid "Step 2 of 2 — Publishing release via GitLab CLI"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1290
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1048
 msgid "Step 2 of 2 — Publishing release via Codeberg API"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1294
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1052
 msgid "Publish Release → GitHub"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1295
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1053
 msgid "Publish Release → GitLab"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1296
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1054
 msgid "Publish Release → Codeberg"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1297
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1055
 msgid "Publish Release"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1305
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1309
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1063
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1067
 msgid "Upload assets"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1474
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1190
 msgid "Release published!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1692
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1420
 msgid "nothing to commit?"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1741
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1469
 msgid "git push tag failed"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1760
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1488
 msgid "Tag is required to publish a release."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1820
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1547
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1603
+msgid "CODEBERG_TOKEN environment variable is not set."
+msgstr ""
+
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1555
 msgid "Could not parse owner/repo from remote URL."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1860
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1612
 msgid "Release creation failed"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1869
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1621
 msgid ""
 "Note: asset upload for Codeberg requires the CODEBERG_TOKEN environment "
 "variable and a release ID. Assets must be uploaded manually through the web "
 "interface or a dedicated upload step."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1891
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/aur_push_gui/release_dialog.rs:1659
 msgid ""
 "{command} was not found or failed to start: {error}\n"
 "Make sure '{command}' is installed."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:26
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:77
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:30
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:77
 msgid "Clean Everything"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:27
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:31
 msgid "Files found for cleanup"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:31
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:36
+msgid "Scanning build artifacts…"
+msgstr ""
+
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:66
 msgid "Nothing to clean"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:32
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:67
 msgid "No build artifacts were found."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:40
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:76
 msgid "Contains protected files — permissions will be unlocked"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:42
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:78
 msgid "Directory and all its contents"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:44
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:80
 msgid "File"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:58
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:98
 msgid "Unlock cleanup"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:59
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:99
 msgid "I reviewed the list and authorize permanent removal"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:61
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:101
 msgid "Cancel"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:62
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:102
 msgid "Clean permanently"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:87
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:129
 msgid "Unlocking protected files and cleaning…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:114
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:180
 msgid "Everything was cleaned successfully."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:115
-#: /home/john/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:120
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:181
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:186
 msgid "Close"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:119
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/clean_gui/dialog.rs:185
 msgid "Cleanup failed."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/gui/main.rs:41
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/gui/main.rs:43
 msgid "Could not install Flatpak desktop integration"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/gui/main.rs:58
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/gui/main.rs:60
 msgid "Unknown GUI command"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/gui/main.rs:89
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/gui/main.rs:91
 msgid "HOME is not set"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/gui/main.rs:208
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/gui/main.rs:210
 msgid "Usage"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:181
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:181
 msgid "aur-push-tag requires a version tag argument"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:183
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:183
 msgid "aur-push-tag: tag cannot be empty"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:188
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:188
 msgid "aur-push-tag: invalid tag"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:190
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:190
 msgid ""
 "tags cannot contain spaces (expected format: pkgver-pkgrel, e.g. 1.2.3-1)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:204
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:204
 msgid "Unknown command"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:244
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:244
 msgid "Warning: Could not remove obsolete PKGBUILD directory"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:273
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:273
 msgid "Warning: Nautilus Python extension not found at"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:275
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:275
 msgid "Install the pkgbuild-manager package to get the extension."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:278
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:278
 msgid "Extension found"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:287
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:287
 msgid "Removed duplicate Nautilus extension"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:293
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:293
 msgid "Restarting Nautilus\\u{2026}"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:298
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:298
 msgid "Done. Right-click a PKGBUILD directory to see the menu."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:336
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:345
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:352
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:336
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:345
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:352
 msgid "Could not remove duplicate Nautilus extension"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:413
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:413
 msgid "PKGBUILD Manager - CLI Tool"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:414
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:414
 msgid "Usage:"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:415
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:415
 msgid "Compilation commands:"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:416
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:416
 msgid "Compiled package (makepkg)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:417
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:417
 msgid "Compile and clean srcdir (makepkg -c)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:418
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:418
 msgid "Force recompilation (makepkg -f)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:419
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:419
 msgid "Basic check() function (makepkg --nocheck)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:420
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:420
 msgid "Popular PGP signature check (makepkg --skippgpcheck)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:421
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:421
 msgid ""
 "Same as 'build' — all extra flags after the path are forwarded to makepkg"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:423
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:423
 msgid "Installation commands:"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:424
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:424
 msgid "Compile, install and resolve dependencies (makepkg -si)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:425
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:425
 msgid "Compile, install and clean srcdir (makepkg -sic)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:426
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:426
 msgid "Force compilation and installation (makepkg -sif)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:427
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:427
 msgid "Install and remove makedeps afterwards (makepkg -sir)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:428
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:428
 msgid "Install without running check()"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:429
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:429
 msgid "Install skipping PGP checks"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:430
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:430
 msgid ""
 "Same as 'install' — all extra flags after the path are forwarded to makepkg"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:432
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:432
 msgid "Package metadata commands:"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:433
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:433
 msgid "Download and extract sources only (makepkg -o)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:434
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:434
 msgid "Update checksums without PKGBUILD (updpkgsums)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:435
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:435
 msgid "Generate checksums and print to standard output (makepkg -g)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:436
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:436
 msgid "Regenerate .SRCINFO (makepkg --printsrcinfo)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:438
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:438
 msgid "Auditing commands:"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:439
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:439
 msgid "Run namcap on PKGBUILD and compiled packages"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:440
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:440
 msgid "Run ShellCheck on PKGBUILD"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:442
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:442
 msgid "Validation commands (no compilation):"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:443
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:443
 msgid "Full offline check: syntax + namcap + shellcheck (no network)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:444
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:444
 msgid "Validate syntax only (makepkg --printsrcinfo)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:445
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:445
 msgid ""
 "Parse variables/functions without extracting (makepkg --nobuild --"
 "noextract); may access network on VCS packages"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:446
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:446
 msgid "Download sources and verify checksums (makepkg --verifysource)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:447
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:447
 msgid ""
 "Check declared dependencies exist in repos (makepkg --syncdeps --nobuild)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:449
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:449
 msgid "Cleanup commands:"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:450
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:450
 msgid "Clean srcdir with makepkg (makepkg -c)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:451
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:451
 msgid "Remove src/, packages/ and compiled packages"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:453
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:453
 msgid "AUR/Git commands:"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:454
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:454
 msgid "Stage, commit and push to the AUR (automatic message if not provided)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:455
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:455
 msgid "Push with version tag (e.g., 1.2.3-1)"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:457
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:457
 msgid "Other:"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:458
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:458
 msgid "Remove obsolete symbolic links and check the Nautilus extension"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:459
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:459
 msgid "Display program version"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/main.rs:460
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/main.rs:460
 msgid "Display this help message"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/app.rs:61
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/app.rs:61
 msgid "PKGBUILD Manager — Menu Settings"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/app.rs:63
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/app.rs:63
 msgid "Reset"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/app.rs:64
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/app.rs:64
 msgid "Save"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/app.rs:107
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/app.rs:107
 msgid "Saved! Restarting file manager…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/app.rs:114
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/app.rs:114
 msgid "Error saving"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/app.rs:150
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/app.rs:150
 msgid "+ Add Group"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/app.rs:164
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/app.rs:164
 msgid "New Group"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/app.rs:312
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/app.rs:312
 msgid "+ Add Item"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/app.rs:480
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/app.rs:480
 msgid "Add Action"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:57
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:57
 msgid "Full Workflow"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:58
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:58
 msgid "Build"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:59
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:59
 msgid "Build and Clean"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:60
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:60
 msgid "Force Build"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:61
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:61
 msgid "Build without Checks"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:62
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:62
 msgid "Build without GPG"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:63
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:63
 msgid "Fetch Sources"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:64
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:64
 msgid "Install"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:65
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:65
 msgid "Force Install"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:66
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:66
 msgid "Install and Remove Build Dependencies"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:67
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:67
 msgid "Install without Checks"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:68
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:68
 msgid "Install without GPG"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:69
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:69
 msgid "Update Checksums"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:70
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:70
 msgid "Update .SRCINFO"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:71
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:71
 msgid "Generate Checksums"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:72
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:72
 msgid "Namcap"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:73
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:73
 msgid "ShellCheck"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:75
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:75
 msgid "Push AUR Tag"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:76
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:76
 msgid "Clean srcdir"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:87
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:202
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:87
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:202
 msgid "Actions"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:112
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:203
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:112
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:203
 msgid "Metadata"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:127
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:204
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:127
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:204
 msgid "Audit"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:142
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:205
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:142
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:205
 msgid "Git / AUR"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:150
-#: /home/john/PKGBUILD_Manager/po/../src/settings_gui/config.rs:206
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:150
+#: /home/john/Projects/PKGBUILD_Manager/po/../src/settings_gui/config.rs:206
 msgid "Clean"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:107
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:107
 msgid "Repository download error"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:131
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:131
 msgid "Downloading file"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:131
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:131
 msgid "Cloning repository"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:147
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:147
 msgid "Preparing download…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:147
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:147
 msgid "Validating repository…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:151
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:151
 msgid "Preparing…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:153
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:153
 msgid "Elapsed time: 00:00"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:181
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:181
 #, python-brace-format
 msgid "Elapsed: {elapsed} • Remaining: about {remaining}"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:188
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:188
 #, python-brace-format
 msgid "Elapsed time: {elapsed}"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:194
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:194
 msgid "Downloading repository data…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:200
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:200
 msgid "Downloading file…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:212
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:212
 msgid "Downloading…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:218
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:218
 msgid "File downloaded successfully!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:243
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:243
 msgid "Repository cloned successfully!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:246
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:246
 msgid "Failed to download file"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:246
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:246
 msgid "Failed to clone repository"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:516
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:543
 msgid "Git rejected the repository URL."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:518
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:545
 msgid "Repository validation timed out after 30 seconds."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:531
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:558
 msgid "The copied URL is not an accessible Git repository."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:533
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:613
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:560
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:640
 msgid "Unknown Git error"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:548
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:747
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:575
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:774
 msgid "Git repository"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:604
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:631
 msgid "✓ Repository downloaded successfully: "
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:625
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:652
 #, python-brace-format
 msgid "A file with this name already exists: {name}"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:636
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:663
 msgid "The download redirected to an unsupported address."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:651
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:678
 msgid "The download ended before the complete file was received."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:668
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:695
 msgid "✓ File downloaded successfully: "
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:721
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:748
 msgid "Download from clipboard"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:722
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:749
 msgid "Download a Git repository or file from a safe clipboard command"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:743
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:770
 msgid ""
 "Copy a supported Git, curl, wget, aria2c, or HTTP(S) download before using "
 "this option."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:780
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager_caja.py:138
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager_nemo.py:138
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:807
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager_caja.py:138
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager_nemo.py:138
 msgid "PKGBUILD Manager actions"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:790
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager_caja.py:148
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager_nemo.py:148
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:817
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager_caja.py:148
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager_nemo.py:148
 msgid "Script not found"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:791
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager_caja.py:149
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager_nemo.py:149
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:818
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager_caja.py:149
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager_nemo.py:149
 #, python-brace-format
 msgid ""
 "Missing: {path}\n"
 "Reinstall pkgbuild-manager."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:805
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager_caja.py:161
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager_caja.py:174
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager_nemo.py:161
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager_nemo.py:174
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager.py:832
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager_caja.py:161
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager_caja.py:174
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager_nemo.py:161
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-extension/pkgbuild_manager_nemo.py:174
 #, python-brace-format
 msgid "Run {action}"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/ui/error-alert.blp:5
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/ui/error-alert.blp:5
 msgid "Error"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/ui/progress-panel.blp:28
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/ui/progress-panel.blp:32
 msgid "Errors"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/ui/progress-panel.blp:64
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/ui/progress-panel.blp:74
 msgid "Run"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/ui/step-row.blp:5
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/ui/step-row.blp:5
 msgid "Step"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/ui/step-row.blp:15
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/ui/step-row.blp:15
 msgid "○"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:135
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:135
 msgid "Compiling package…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:136
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:136
 msgid "✓ Package compiled successfully!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:137
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:137
 msgid "✗ Package compilation failed! See: "
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:138
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:138
 msgid "Forced compilation in progress…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:139
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:139
 msgid "✓ Forced compilation completed!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:140
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:140
 msgid "✗ Forced compilation failed! See: "
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:141
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:141
 msgid "Compiling without checks…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:142
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:142
 msgid "✓ Compiled without checks!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:143
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:143
 msgid "✗ Compilation without checks failed! See: "
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:144
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:144
 msgid "Compiling without GPG…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:145
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:145
 msgid "✓ Compiled without GPG!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:146
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:146
 msgid "✗ Compilation without GPG failed! See: "
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:147
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:147
 msgid "Downloading sources…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:148
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:148
 msgid "✓ Sources downloaded successfully!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:149
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:149
 msgid "✗ Failed to download sources! See: "
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:151
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:151
 msgid "Installing package…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:152
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:152
 msgid "✓ Package installed successfully!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:153
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:153
 msgid "✗ Package installation failed! See: "
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:154
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:154
 msgid "Forced installation in progress…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:155
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:155
 msgid "✓ Forced installation completed!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:156
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:156
 msgid "✗ Forced installation failed! See: "
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:157
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:157
 msgid "Installing and removing build dependencies…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:158
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:158
 msgid "✓ Installed and build dependencies removed!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:159
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:159
 msgid "✗ Failed to install and remove build dependencies! See: "
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:160
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:160
 msgid "Installing without checks…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:161
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:161
 msgid "✓ Installed without checks!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:162
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:162
 msgid "✗ Failed to install without checks! See: "
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:163
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:163
 msgid "Installing without GPG…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:164
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:164
 msgid "✓ Installed without GPG!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:165
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:165
 msgid "✗ Failed to install without GPG! See: "
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:167
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:167
 msgid "Updating checksums…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:168
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:168
 msgid "✓ Checksums updated successfully!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:169
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:169
 msgid "✗ Failed to update checksums! See: "
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:170
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:170
 msgid "Generating checksums…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:171
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:171
 msgid "✓ Checksums generated successfully!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:172
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:172
 msgid "✗ Failed to generate checksums! See: "
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:173
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:173
 msgid "Regenerating .SRCINFO…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:174
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:174
 msgid "✓ .SRCINFO regenerated successfully!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:175
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:175
 msgid "✗ Failed to regenerate .SRCINFO! See: "
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:177
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:177
 msgid "Running namcap…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:178
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:178
 msgid "⚠ Namcap encountered warnings. See: "
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:179
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:179
 msgid "✓ Namcap: no problems found!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:180
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:180
 msgid "✗ Failed to execute namcap! See: "
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:181
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:181
 msgid "Running ShellCheck…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:182
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:182
 msgid "⚠ ShellCheck encountered warnings. See: "
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:183
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:183
 msgid "✓ ShellCheck: no problems found!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:184
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:184
 msgid "✗ Failed to execute ShellCheck! See: "
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:186
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:186
 msgid "Sending to AUR…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:187
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:187
 msgid "✓ Sent to AUR successfully!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:188
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:188
 msgid "✗ Failed to send to AUR! See: "
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:189
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:189
 msgid "Creating tag and sending to AUR…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:190
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:190
 msgid "✓ Tag created and sent to AUR!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:191
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:191
 msgid "✗ Failed to create tag/send to AUR! See: "
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:193
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:193
 msgid "Cleaning srcdir…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:194
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:194
 msgid "✓ srcdir cleaned successfully!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:195
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:195
 msgid "✗ Failed to clean srcdir! See: "
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:196
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:196
 msgid "Cleaning everything…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:197
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:197
 msgid "✓ Everything cleaned successfully!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:198
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:198
 msgid "✗ Failed to clean everything! See: "
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:200
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:200
 msgid "Running full workflow…"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:201
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:201
 msgid "✓ Full workflow completed successfully!"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:202
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:202
 msgid "✗ Full workflow failed! See: "
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:204
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:204
 msgid "Press any key to exit..."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:205
+#: /home/john/Projects/PKGBUILD_Manager/po/../data/nautilus-scripts/_i18n:205
 msgid "No compatible terminal emulator found."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:53
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:52
 #, sh-printf-format
 msgid "Removed duplicate Nautilus extension: %s"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:60
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:59
 #, sh-printf-format
 msgid "Removed duplicate Nautilus extension for %s: %s"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:79
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:78
 #, sh-printf-format
 msgid "Updated per-user %s translation for %s."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:101
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:100
 #, sh-printf-format
 msgid "Nautilus integration reloaded for %s."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:113
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:112
 #, sh-printf-format
 msgid "Nemo integration reloaded for %s."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:125
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:124
 #, sh-printf-format
 msgid "Caja integration reloaded for %s."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:131
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:135
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:130
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:134
 #, sh-printf-format
 msgid "Dolphin/KDE service cache refreshed for %s."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:141
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:140
 msgid "PKGBUILD Manager installed."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:142
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:141
 msgid "Right-click any PKGBUILD file to see the PKGBUILD submenu."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:143
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:142
 msgid "Press Ctrl+Alt+P to open the menu settings panel."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:155
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:154
 msgid "No active desktop user found; skipping keyboard shortcut."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:183
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:182
 msgid "Keyboard shortcut Ctrl+Alt+P registered/updated."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:192
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:191
 msgid "Nautilus detected -- install python-nautilus for right-click support:"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:195
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:194
 msgid "Nautilus extension ready; it will be reloaded automatically."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:201
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:200
 msgid "Nemo detected -- install nemo-python for right-click support:"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:204
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:203
 msgid "Nemo extension ready."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:210
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:209
 msgid "Caja detected -- install python-caja for right-click support:"
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:213
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:212
 msgid "Caja extension ready."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:218
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:217
 msgid "Dolphin detected -- right-click service menu installed automatically."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:221
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:220
 msgid "No supported file manager detected."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:222
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:221
 msgid "Supported: Nautilus, Nemo, Caja, Dolphin."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:242
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:241
 msgid "Removed stale PKGBUILD dir from Nautilus scripts."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:249
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:248
 msgid "Removed stale PKGBUILD dir from Nemo scripts."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:256
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:255
 msgid "Removed stale PKGBUILD dir from Caja scripts."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:263
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:262
 msgid "Removed stale Dolphin service menu entry."
 msgstr ""
 
-#: /home/john/PKGBUILD_Manager/po/../pkgbuild-manager.install:330
+#: /home/john/Projects/PKGBUILD_Manager/po/../pkgbuild-manager.install:329
 #, sh-printf-format
 msgid "Removed PKGBUILD Manager user data for %s."
 msgstr ""

@@ -6,16 +6,20 @@
  * All Git-based modes share the same worker; only cosmetics differ.
  */
 
+use crate::shared::{
+    check_auth_ready, detect_auth_method, detect_branch, detect_remote, list_branches,
+    ProgressPulse, StepRow,
+};
+use crate::win_state::{load as load_win_size, save as save_win_size};
 use adw::prelude::*;
 use adw::{ApplicationWindow, StatusPage};
 use gettextrs::gettext;
 use gtk::{
     glib, glib::clone, Align, Box as GBox, Button, CssProvider, Label, Orientation, PolicyType,
-    Popover, ProgressBar, ScrolledWindow, Spinner, Stack, TextView,
+    Popover, ProgressBar, Revealer, ScrolledWindow, Stack, TextView,
 };
 use std::cell::RefCell;
 use std::io::{BufRead, BufReader};
-use std::path::PathBuf;
 use std::process::{Command, Stdio};
 use std::rc::Rc;
 use std::thread;
@@ -80,53 +84,6 @@ trait Pipe: Sized {
     }
 }
 impl Pipe for std::path::PathBuf {}
-
-// ── Persistence helpers ───────────────────────────────────────────────────────
-
-fn state_path() -> PathBuf {
-    let base = std::env::var("XDG_CONFIG_HOME")
-        .map(PathBuf::from)
-        .unwrap_or_else(|_| {
-            let mut h = dirs::home_dir().unwrap_or_else(|| PathBuf::from("/tmp"));
-            h.push(".config");
-            h
-        });
-    base.join("pkgbuild-manager").join("window-state.json")
-}
-
-fn load_win_size(key: &str, default_w: i32, default_h: i32) -> (i32, i32) {
-    (|| -> Option<(i32, i32)> {
-        let text = std::fs::read_to_string(state_path()).ok()?;
-        let val: serde_json::Value = serde_json::from_str(&text).ok()?;
-        let obj = val.get(key)?;
-        Some((
-            obj.get("width")?.as_i64()? as i32,
-            obj.get("height")?.as_i64()? as i32,
-        ))
-    })()
-    .unwrap_or((default_w, default_h))
-}
-
-fn save_win_size(key: &str, width: i32, height: i32) {
-    let path = state_path();
-    let mut obj: serde_json::Map<String, serde_json::Value> = (|| -> Option<_> {
-        let text = std::fs::read_to_string(&path).ok()?;
-        let val: serde_json::Value = serde_json::from_str(&text).ok()?;
-        val.as_object().cloned()
-    })()
-    .unwrap_or_default();
-    obj.insert(
-        key.to_string(),
-        serde_json::json!({"width": width, "height": height}),
-    );
-    if let Some(parent) = path.parent() {
-        let _ = std::fs::create_dir_all(parent);
-    }
-    let _ = std::fs::write(
-        &path,
-        serde_json::to_string_pretty(&obj).unwrap_or_default(),
-    );
-}
 
 // ── Stylesheet ────────────────────────────────────────────────────────────────
 
@@ -208,77 +165,6 @@ const CSS: &str = "
 /* ── Remote URL hint ── */
 .remote-hint { font-size: 11px; color: alpha(@window_fg_color, 0.50); font-family: monospace; }
 ";
-
-// ── StepRow widget ────────────────────────────────────────────────────────────
-
-#[derive(Clone)]
-struct StepRow {
-    row: adw::ActionRow,
-    spinner: Spinner,
-    icon: Label,
-}
-
-impl StepRow {
-    fn new(title: &str) -> Self {
-        let builder =
-            crate::gui_blueprint::builder(include_str!(concat!(env!("OUT_DIR"), "/step-row.ui")));
-        let row: adw::ActionRow = crate::gui_blueprint::object(&builder, "step_row");
-        let spinner: Spinner = crate::gui_blueprint::object(&builder, "step_spinner");
-        let icon: Label = crate::gui_blueprint::object(&builder, "step_icon");
-        row.set_title(title);
-        StepRow { row, spinner, icon }
-    }
-
-    fn set_running(&self) {
-        self.row.remove_css_class("step-ok");
-        self.row.remove_css_class("step-error");
-        self.row.add_css_class("step-running");
-        self.icon.set_visible(false);
-        self.spinner.set_visible(true);
-        self.spinner.start();
-        self.row.set_subtitle("");
-    }
-    fn set_ok(&self) {
-        self.spinner.stop();
-        self.spinner.set_visible(false);
-        self.row.remove_css_class("step-running");
-        self.row.remove_css_class("step-error");
-        self.row.add_css_class("step-ok");
-        self.icon.set_label("✓");
-        self.icon.remove_css_class("icon-waiting");
-        self.icon.remove_css_class("icon-error");
-        self.icon.add_css_class("icon-ok");
-        self.icon.set_visible(true);
-    }
-    fn set_err(&self, detail: &str) {
-        self.spinner.stop();
-        self.spinner.set_visible(false);
-        self.row.remove_css_class("step-running");
-        self.row.remove_css_class("step-ok");
-        self.row.add_css_class("step-error");
-        self.icon.set_label("✗");
-        self.icon.remove_css_class("icon-waiting");
-        self.icon.remove_css_class("icon-ok");
-        self.icon.add_css_class("icon-error");
-        self.icon.set_visible(true);
-        if !detail.is_empty() {
-            self.row.set_subtitle(detail);
-        }
-    }
-    fn reset(&self) {
-        self.spinner.stop();
-        self.spinner.set_visible(false);
-        self.row.remove_css_class("step-running");
-        self.row.remove_css_class("step-ok");
-        self.row.remove_css_class("step-error");
-        self.icon.set_label("○");
-        self.icon.remove_css_class("icon-ok");
-        self.icon.remove_css_class("icon-error");
-        self.icon.add_css_class("icon-waiting");
-        self.icon.set_visible(true);
-        self.row.set_subtitle("");
-    }
-}
 
 // ── Worker messages ───────────────────────────────────────────────────────────
 
@@ -405,23 +291,11 @@ impl UnifiedPushWindow {
             glib::Propagation::Proceed
         });
 
-        // ── Auth method badge (SSH / HTTPS) — all modes except Unknown ────────
-        let auth_method = if mode != RepoMode::Unknown {
-            let m = detect_auth_method(&target);
-            let (auth_label, auth_class) = if m == "SSH" {
-                ("SSH", "auth-badge-ssh")
-            } else {
-                ("HTTPS", "auth-badge-https")
-            };
-            let auth_badge = Label::builder()
-                .label(auth_label)
-                .css_classes(vec![auth_class.to_string()])
-                .build();
+        // ── Auth method badge (SSH / HTTPS) — populated asynchronously ────────
+        let auth_badge = Label::builder().visible(false).build();
+        if mode != RepoMode::Unknown {
             subtitle_row.append(&auth_badge);
-            m
-        } else {
-            ""
-        };
+        }
 
         // ══ UNKNOWN page ══════════════════════════════════════════════════════
         if mode == RepoMode::Unknown {
@@ -465,81 +339,13 @@ impl UnifiedPushWindow {
             .build();
         form_content.append(&form_cap_lbl);
 
-        // ── Auth readiness banner ─────────────────────────────────────────────
-        // Check if auth is ready before allowing push.
-        // SSH: verify ssh-agent has the key loaded (ssh-add -l succeeds).
-        // HTTPS: check git credential helper is configured.
-        let auth_ready = check_auth_ready(&target, auth_method);
-
-        if !auth_ready {
-            let warn_box = GBox::builder()
-                .orientation(Orientation::Vertical)
-                .spacing(6)
-                .css_classes(vec!["auth-warning-box".to_string()])
-                .build();
-
-            let warn_title_text = if auth_method == "SSH" {
-                gettext("⚠ SSH key not loaded")
-            } else {
-                gettext("⚠ HTTPS credentials not configured")
-            };
-            let warn_title = Label::builder()
-                .label(&warn_title_text)
-                .halign(Align::Start)
-                .css_classes(vec!["auth-warning-title".to_string()])
-                .build();
-
-            let warn_body_text = if auth_method == "SSH" {
-                gettext(
-                    "No SSH key was found in ssh-agent for this remote.\n\
-                     Run the command below before pushing:\n\n\
-                     ssh-add ~/.ssh/id_ed25519\n\n\
-                     If you use a different key, replace the path accordingly.\n\
-                     You can also start the agent with: eval $(ssh-agent -s)",
-                )
-            } else {
-                gettext(
-                    "No Git credential helper is configured for HTTPS authentication.\n\
-                     To store credentials, run one of the following commands:\n\n\
-                     git config --global credential.helper store\n\
-                     git config --global credential.helper cache\n\n\
-                     Or use libsecret (GNOME Keyring):\n\
-                     git config --global credential.helper /usr/lib/git-core/git-credential-libsecret"
-                )
-            };
-            let warn_body = Label::builder()
-                .label(&warn_body_text)
-                .halign(Align::Start)
-                .wrap(true)
-                .selectable(true)
-                .css_classes(vec!["auth-warning-body".to_string()])
-                .build();
-
-            warn_box.append(&warn_title);
-            warn_box.append(&warn_body);
-            form_content.append(&warn_box);
-        } else {
-            // Auth is ready — show a small confirmation banner
-            let ok_box = GBox::builder()
-                .orientation(Orientation::Horizontal)
-                .spacing(8)
-                .css_classes(vec!["auth-ok-box".to_string()])
-                .build();
-            let ok_icon = Label::builder().label("🔐").build();
-            let ok_text_str = if auth_method == "SSH" {
-                gettext("SSH key loaded — ready to push")
-            } else {
-                gettext("HTTPS credentials configured — ready to push")
-            };
-            let ok_lbl = Label::builder()
-                .label(&ok_text_str)
-                .halign(Align::Start)
-                .css_classes(vec!["auth-ok-label".to_string()])
-                .build();
-            ok_box.append(&ok_icon);
-            ok_box.append(&ok_lbl);
-            form_content.append(&ok_box);
-        }
+        // ── Auth readiness banner (revealed smoothly once background check finishes) ──
+        let auth_banner_revealer = Revealer::builder()
+            .transition_type(gtk::RevealerTransitionType::SlideDown)
+            .transition_duration(200)
+            .reveal_child(false)
+            .build();
+        form_content.append(&auth_banner_revealer);
 
         let fields_group = adw::PreferencesGroup::builder()
             .title(&gettext("Commit"))
@@ -570,34 +376,15 @@ impl UnifiedPushWindow {
                 .build(),
         );
 
-        if is_git_based {
-            let current_branch = detect_branch(&target);
-            branch_entry.set_text(&current_branch);
+        let mut popover_box_opt: Option<GBox> = None;
+        let mut remote_row_opt: Option<adw::ActionRow> = None;
 
-            let branches = list_branches(&target);
+        if is_git_based {
             let branch_builder = crate::gui_blueprint::builder(include_str!(concat!(
                 env!("OUT_DIR"),
                 "/branch-popover.ui"
             )));
             let popover_box: GBox = crate::gui_blueprint::object(&branch_builder, "branch_list");
-            for b in &branches {
-                let is_current = b == &current_branch;
-                let btn = Button::builder()
-                    .label(b)
-                    .has_frame(false)
-                    .css_classes(if is_current {
-                        vec!["branch-item".to_string(), "branch-item-current".to_string()]
-                    } else {
-                        vec!["branch-item".to_string()]
-                    })
-                    .build();
-                let name = b.clone();
-                let entry_c = branch_entry.clone();
-                btn.connect_clicked(move |_| {
-                    entry_c.set_text(&name);
-                });
-                popover_box.append(&btn);
-            }
             let popover: Popover = crate::gui_blueprint::object(&branch_builder, "branch_popover");
             let pick_btn: Button = crate::gui_blueprint::object(&branch_builder, "branch_button");
             pick_btn.set_tooltip_text(Some(&gettext("Choose branch")));
@@ -610,29 +397,195 @@ impl UnifiedPushWindow {
             ));
             branch_entry.add_suffix(&pick_btn);
             fields_group.add(&*branch_entry);
+            popover_box_opt = Some(popover_box);
 
-            let remote_url = detect_remote(&target);
-            if !remote_url.is_empty() {
-                let remote_row = adw::ActionRow::builder()
-                    .title(&gettext("Remote"))
-                    .subtitle(&remote_url)
-                    .activatable(false)
-                    .build();
-                let remote_icon_name = match mode {
-                    RepoMode::GitLab => "application-x-addon-symbolic",
-                    RepoMode::Codeberg => "globe-symbolic",
-                    _ => "network-server-symbolic",
-                };
-                let remote_icon = gtk::Image::builder()
-                    .icon_name(remote_icon_name)
-                    .pixel_size(16)
-                    .valign(Align::Center)
-                    .css_classes(vec!["dim-label".to_string()])
-                    .build();
-                remote_row.add_prefix(&remote_icon);
-                fields_group.add(&remote_row);
-            }
+            let remote_row = adw::ActionRow::builder()
+                .title(&gettext("Remote"))
+                .activatable(false)
+                .visible(false)
+                .build();
+            let remote_icon_name = match mode {
+                RepoMode::GitLab => "application-x-addon-symbolic",
+                RepoMode::Codeberg => "globe-symbolic",
+                _ => "network-server-symbolic",
+            };
+            let remote_icon = gtk::Image::builder()
+                .icon_name(remote_icon_name)
+                .pixel_size(16)
+                .valign(Align::Center)
+                .css_classes(vec!["dim-label".to_string()])
+                .build();
+            remote_row.add_prefix(&remote_icon);
+            fields_group.add(&remote_row);
+            remote_row_opt = Some(remote_row);
         }
+
+        // Probe auth, branches, and remote off the GTK main thread.
+        let (init_tx, init_rx) =
+            async_channel::bounded::<(&'static str, bool, String, Vec<String>, String)>(1);
+        let init_target = target.clone();
+        thread::spawn(move || {
+            let auth_method = detect_auth_method(&init_target);
+            let auth_ready = check_auth_ready(&init_target, auth_method);
+            let (current_branch, branches, remote_url) = if is_git_based {
+                (
+                    detect_branch(&init_target),
+                    list_branches(&init_target),
+                    detect_remote(&init_target),
+                )
+            } else {
+                (String::new(), Vec::new(), String::new())
+            };
+            let _ = init_tx.send_blocking((
+                auth_method,
+                auth_ready,
+                current_branch,
+                branches,
+                remote_url,
+            ));
+        });
+
+        let push_btn = Button::builder()
+            .label(&gettext("Continue to Push"))
+            .sensitive(false)
+            .css_classes(vec!["suggested-action".to_string(), "pill".to_string()])
+            .build();
+
+        let branch_entry_init = branch_entry.clone();
+        glib::spawn_future_local(clone!(
+            #[weak]
+            auth_badge,
+            #[weak]
+            auth_banner_revealer,
+            #[weak]
+            push_btn,
+            async move {
+                let Ok((auth_method, auth_ready, current_branch, branches, remote_url)) =
+                    init_rx.recv().await
+                else {
+                    return;
+                };
+
+                let auth_class = if auth_method == "SSH" {
+                    "auth-badge-ssh"
+                } else {
+                    "auth-badge-https"
+                };
+                auth_badge.set_label(auth_method);
+                auth_badge.set_css_classes(&[auth_class]);
+                auth_badge.set_visible(true);
+
+                if !auth_ready {
+                    let warn_box = GBox::builder()
+                        .orientation(Orientation::Vertical)
+                        .spacing(6)
+                        .css_classes(vec!["auth-warning-box".to_string()])
+                        .build();
+                    let warn_title_text = if auth_method == "SSH" {
+                        gettext("⚠ SSH key not loaded")
+                    } else {
+                        gettext("⚠ HTTPS credentials not configured")
+                    };
+                    let warn_title = Label::builder()
+                        .label(&warn_title_text)
+                        .halign(Align::Start)
+                        .css_classes(vec!["auth-warning-title".to_string()])
+                        .build();
+                    let warn_body_text = if auth_method == "SSH" {
+                        gettext(
+                            "No SSH key was found in ssh-agent for this remote.\n\
+                             Run the command below before pushing:\n\n\
+                             ssh-add ~/.ssh/id_ed25519\n\n\
+                             If you use a different key, replace the path accordingly.\n\
+                             You can also start the agent with: eval $(ssh-agent -s)",
+                        )
+                    } else {
+                        gettext(
+                            "No Git credential helper is configured for HTTPS authentication.\n\
+                             To store credentials, run one of the following commands:\n\n\
+                             git config --global credential.helper store\n\
+                             git config --global credential.helper cache\n\n\
+                             Or use libsecret (GNOME Keyring):\n\
+                             git config --global credential.helper /usr/lib/git-core/git-credential-libsecret",
+                        )
+                    };
+                    let warn_body = Label::builder()
+                        .label(&warn_body_text)
+                        .halign(Align::Start)
+                        .wrap(true)
+                        .selectable(true)
+                        .css_classes(vec!["auth-warning-body".to_string()])
+                        .build();
+                    warn_box.append(&warn_title);
+                    warn_box.append(&warn_body);
+                    auth_banner_revealer.set_child(Some(&warn_box));
+                } else {
+                    let ok_box = GBox::builder()
+                        .orientation(Orientation::Horizontal)
+                        .spacing(8)
+                        .css_classes(vec!["auth-ok-box".to_string()])
+                        .build();
+                    let ok_icon = Label::builder().label("🔐").build();
+                    let ok_text_str = if auth_method == "SSH" {
+                        gettext("SSH key loaded — ready to push")
+                    } else {
+                        gettext("HTTPS credentials configured — ready to push")
+                    };
+                    let ok_lbl = Label::builder()
+                        .label(&ok_text_str)
+                        .halign(Align::Start)
+                        .css_classes(vec!["auth-ok-label".to_string()])
+                        .build();
+                    ok_box.append(&ok_icon);
+                    ok_box.append(&ok_lbl);
+                    auth_banner_revealer.set_child(Some(&ok_box));
+                }
+                auth_banner_revealer.set_reveal_child(true);
+                push_btn.set_sensitive(auth_ready);
+                if !auth_ready {
+                    let tip = if auth_method == "SSH" {
+                        gettext("Configure SSH authentication before pushing")
+                    } else {
+                        gettext("Configure HTTPS credentials before pushing")
+                    };
+                    push_btn.set_tooltip_text(Some(&tip));
+                } else {
+                    push_btn.set_tooltip_text(None);
+                }
+
+                if is_git_based {
+                    if branch_entry_init.text().is_empty() {
+                        branch_entry_init.set_text(&current_branch);
+                    }
+                    if let Some(popover_box) = popover_box_opt {
+                        for b in &branches {
+                            let is_current = b == &current_branch;
+                            let btn = Button::builder()
+                                .label(b)
+                                .has_frame(false)
+                                .css_classes(if is_current {
+                                    vec!["branch-item".to_string(), "branch-item-current".to_string()]
+                                } else {
+                                    vec!["branch-item".to_string()]
+                                })
+                                .build();
+                            let name = b.clone();
+                            let entry_c = branch_entry_init.clone();
+                            btn.connect_clicked(move |_| {
+                                entry_c.set_text(&name);
+                            });
+                            popover_box.append(&btn);
+                        }
+                    }
+                    if let Some(remote_row) = remote_row_opt {
+                        if !remote_url.is_empty() {
+                            remote_row.set_subtitle(&remote_url);
+                            remote_row.set_visible(true);
+                        }
+                    }
+                }
+            }
+        ));
 
         form_content.append(&fields_group);
 
@@ -642,20 +595,6 @@ impl UnifiedPushWindow {
             .margin_top(4)
             .spacing(8)
             .build();
-        let push_btn = Button::builder()
-            .label(&gettext("Continue to Push"))
-            .sensitive(auth_ready)
-            .css_classes(vec!["suggested-action".to_string(), "pill".to_string()])
-            .build();
-        // If auth is not ready, add a tooltip explaining why the button is disabled
-        if !auth_ready {
-            let tip = if auth_method == "SSH" {
-                gettext("Configure SSH authentication before pushing")
-            } else {
-                gettext("Configure HTTPS credentials before pushing")
-            };
-            push_btn.set_tooltip_text(Some(&tip));
-        }
         form_btn_box.append(&push_btn);
         form_content.append(&form_btn_box);
         stack.add_titled(&form_scroll, Some("form"), &gettext("Form"));
@@ -742,11 +681,14 @@ impl UnifiedPushWindow {
                 )
             }
         };
-        let error_box: GBox = crate::gui_blueprint::object(&progress_builder, "panel_errors");
+        let error_revealer: Revealer =
+            crate::gui_blueprint::object(&progress_builder, "panel_errors_revealer");
         let error_title_lbl: Label =
             crate::gui_blueprint::object(&progress_builder, "panel_error_title");
         let error_view: TextView =
             crate::gui_blueprint::object(&progress_builder, "panel_error_view");
+        let status_revealer: Revealer =
+            crate::gui_blueprint::object(&progress_builder, "panel_status_revealer");
         let status_page: StatusPage =
             crate::gui_blueprint::object(&progress_builder, "panel_status");
         let back_btn: Button = crate::gui_blueprint::object(&progress_builder, "panel_back");
@@ -762,6 +704,7 @@ impl UnifiedPushWindow {
         let running = Rc::new(RefCell::new(false));
         let done_steps = Rc::new(RefCell::new(0u32));
         let steps = Rc::new(step_rows);
+        let pulse = ProgressPulse::new();
         let (sender, receiver) = async_channel::unbounded::<Msg>();
 
         push_btn.connect_clicked(clone!(
@@ -798,15 +741,17 @@ impl UnifiedPushWindow {
             #[strong]
             error_view,
             #[strong]
-            error_box,
+            error_revealer,
             #[strong]
-            status_page,
+            status_revealer,
             #[strong]
             run_btn,
             #[strong]
             back_btn,
             #[strong]
             progress,
+            #[strong]
+            pulse,
             #[strong]
             done_steps,
             #[strong]
@@ -822,12 +767,12 @@ impl UnifiedPushWindow {
                     s.reset();
                 }
                 error_view.buffer().set_text("");
-                error_box.set_visible(false);
-                status_page.set_visible(false);
+                error_revealer.set_reveal_child(false);
+                status_revealer.set_reveal_child(false);
                 run_btn.set_sensitive(false);
                 back_btn.set_sensitive(false);
                 progress.set_fraction(0.0);
-                progress.pulse();
+                pulse.start(&progress);
 
                 let msg_text = msg_row.text().to_string();
                 let tag_text = tag_row.text().to_string();
@@ -883,7 +828,9 @@ impl UnifiedPushWindow {
             #[strong]
             error_view,
             #[strong]
-            error_box,
+            error_revealer,
+            #[strong]
+            status_revealer,
             #[strong]
             status_page,
             #[strong]
@@ -892,6 +839,8 @@ impl UnifiedPushWindow {
             back_btn,
             #[strong]
             progress,
+            #[strong]
+            pulse,
             #[strong]
             done_steps,
             async move {
@@ -903,7 +852,7 @@ impl UnifiedPushWindow {
                                 let ebuf = error_view.buffer();
                                 let mut eend = ebuf.end_iter();
                                 ebuf.insert(&mut eend, &format!("{clean}\n"));
-                                error_box.set_visible(true);
+                                error_revealer.set_reveal_child(true);
                             }
                         }
                         Msg::Step { key, state, detail } => {
@@ -912,15 +861,17 @@ impl UnifiedPushWindow {
                                     match state {
                                         StepState::Start => {
                                             step.set_running();
-                                            progress.pulse();
+                                            pulse.start(&progress);
                                         }
                                         StepState::Ok => {
+                                            pulse.stop();
                                             step.set_ok();
                                             *done_steps.borrow_mut() += 1;
                                             let frac = *done_steps.borrow() as f64 / total_steps;
                                             progress.set_fraction(frac.min(1.0));
                                         }
                                         StepState::Error => {
+                                            pulse.stop();
                                             step.set_err(&detail);
                                         }
                                     }
@@ -929,6 +880,7 @@ impl UnifiedPushWindow {
                             }
                         }
                         Msg::Done(ok) => {
+                            pulse.stop();
                             *running.borrow_mut() = false;
                             run_btn.set_sensitive(true);
                             back_btn.set_sensitive(true);
@@ -938,14 +890,14 @@ impl UnifiedPushWindow {
                                 status_page.set_icon_name(Some("object-select-symbolic"));
                                 status_page.set_title(&done_label_owned);
                                 status_page.remove_css_class("error");
-                                status_page.set_visible(true);
+                                status_revealer.set_reveal_child(true);
                             } else {
                                 progress.set_fraction(0.0);
                                 run_btn.set_label(&gettext("Try again"));
                                 status_page.set_icon_name(Some("dialog-error-symbolic"));
                                 status_page.set_title(&gettext("Process failed"));
                                 status_page.add_css_class("error");
-                                status_page.set_visible(true);
+                                status_revealer.set_reveal_child(true);
                             }
                         }
                     }
@@ -955,137 +907,6 @@ impl UnifiedPushWindow {
 
         win.set_content(Some(&root));
         win
-    }
-}
-
-// ── detect_branch ─────────────────────────────────────────────────────────────
-
-fn detect_branch(path: &str) -> String {
-    crate::host::command("git")
-        .args(["rev-parse", "--abbrev-ref", "HEAD"])
-        .current_dir(path)
-        .output()
-        .ok()
-        .and_then(|o| String::from_utf8(o.stdout).ok())
-        .map(|s| s.trim().to_string())
-        .filter(|s| !s.is_empty())
-        .unwrap_or_else(|| "main".to_string())
-}
-
-// ── list_branches ─────────────────────────────────────────────────────────────
-
-fn list_branches(path: &str) -> Vec<String> {
-    crate::host::command("git")
-        .args(["branch", "--format=%(refname:short)"])
-        .current_dir(path)
-        .output()
-        .ok()
-        .and_then(|o| String::from_utf8(o.stdout).ok())
-        .map(|s| {
-            s.lines()
-                .map(str::trim)
-                .filter(|l| !l.is_empty())
-                .map(str::to_string)
-                .collect()
-        })
-        .unwrap_or_default()
-}
-
-// ── detect_remote ─────────────────────────────────────────────────────────────
-/// Returns the URL of the `origin` remote (or the first remote found).
-
-fn detect_remote(path: &str) -> String {
-    let origin = crate::host::command("git")
-        .args(["remote", "get-url", "origin"])
-        .current_dir(path)
-        .output()
-        .ok()
-        .and_then(|o| String::from_utf8(o.stdout).ok())
-        .map(|s| s.trim().to_string())
-        .filter(|s| !s.is_empty());
-
-    if let Some(url) = origin {
-        return url;
-    }
-
-    crate::host::command("git")
-        .args(["remote", "-v"])
-        .current_dir(path)
-        .output()
-        .ok()
-        .and_then(|o| String::from_utf8(o.stdout).ok())
-        .and_then(|s| {
-            s.lines()
-                .next()
-                .and_then(|l| l.split_whitespace().nth(1))
-                .map(str::to_string)
-        })
-        .unwrap_or_default()
-}
-
-// ── detect_auth_method ────────────────────────────────────────────────────────
-/// Detects whether the origin remote uses SSH or HTTPS.
-/// Covers: ssh://..., git@..., aur@..., and any user@host:path pattern.
-
-fn detect_auth_method(path: &str) -> &'static str {
-    let url = crate::host::command("git")
-        .args(["remote", "get-url", "origin"])
-        .current_dir(path)
-        .output()
-        .ok()
-        .and_then(|o| String::from_utf8(o.stdout).ok())
-        .unwrap_or_default();
-    let url = url.trim();
-    if url.starts_with("ssh://")
-        || url.starts_with("git@")
-        || url.starts_with("aur@")
-        || (url.contains('@') && !url.starts_with("http"))
-    {
-        "SSH"
-    } else {
-        "HTTPS"
-    }
-}
-
-// ── check_auth_ready ──────────────────────────────────────────────────────────
-/// Returns `true` when the user is ready to push without being prompted for
-/// credentials.
-///
-/// **SSH** — Checks that ssh-agent is running and has at least one identity
-/// loaded (`ssh-add -l` exits 0). This covers aur@, git@github.com, etc.
-///
-/// **HTTPS** — Checks that a credential helper is configured in git config
-/// (global or local). If no helper is set, the push would block on a
-/// username/password prompt.
-
-fn check_auth_ready(path: &str, auth_method: &str) -> bool {
-    if auth_method == "SSH" {
-        // ssh-add -l: exit 0 = agent running + has keys
-        //             exit 1 = agent running but no keys
-        //             exit 2 = cannot connect to agent
-        crate::host::command("ssh-add")
-            .arg("-l")
-            .output()
-            .map(|o| o.status.success())
-            .unwrap_or(false)
-    } else {
-        // Check for credential.helper in local or global git config
-        let local_helper = crate::host::command("git")
-            .args(["config", "--local", "credential.helper"])
-            .current_dir(path)
-            .output()
-            .map(|o| o.status.success() && !o.stdout.is_empty())
-            .unwrap_or(false);
-
-        if local_helper {
-            return true;
-        }
-
-        crate::host::command("git")
-            .args(["config", "--global", "credential.helper"])
-            .output()
-            .map(|o| o.status.success() && !o.stdout.is_empty())
-            .unwrap_or(false)
     }
 }
 
@@ -1129,16 +950,22 @@ fn run_aur_worker(
             return;
         }
     };
-    if let Some(stdout) = child.stdout.take() {
-        for line in BufReader::new(stdout).lines().map_while(Result::ok) {
-            parse_and_send(&line, &tx);
+    let stdout = child.stdout.take();
+    let stderr = child.stderr.take();
+    std::thread::scope(|s| {
+        if let Some(stderr) = stderr {
+            s.spawn(|| {
+                for line in BufReader::new(stderr).lines().map_while(Result::ok) {
+                    let _ = tx.send_blocking(Msg::StderrLine(line));
+                }
+            });
         }
-    }
-    if let Some(stderr) = child.stderr.take() {
-        for line in BufReader::new(stderr).lines().map_while(Result::ok) {
-            let _ = tx.send_blocking(Msg::StderrLine(line));
+        if let Some(stdout) = stdout {
+            for line in BufReader::new(stdout).lines().map_while(Result::ok) {
+                parse_and_send(&line, &tx);
+            }
         }
-    }
+    });
     let success = child.wait().map(|s| s.success()).unwrap_or(false);
     let _ = tx.send_blocking(Msg::Done(success));
 }
