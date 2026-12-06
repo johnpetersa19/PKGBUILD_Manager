@@ -30,6 +30,6 @@ pkgbase = pkgbuild-manager
 	provides = pkgbuild-manager
 	conflicts = pkgbuild-manager-git
 	source = PKGBUILD_Manager-2.6.0.tar.gz::https://github.com/johnpetersa19/PKGBUILD_Manager/archive/refs/tags/v2.6.0.tar.gz
-	sha256sums = 74855ed6cf37750cf5cbfc8774074ca23c647bbadbab49ee628e929fc9713d0b
+	sha256sums = 7b07b34c9c4c67133209aba4c0bd75f32a98a1df28c773c99f3fac6d75e8995f
 
 pkgname = pkgbuild-manager
