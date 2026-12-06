@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+
+language: pt-BR
+tone_instructions: "Revise com rigor técnico e evidências. Priorize bugs reais, segurança, concorrência, recursos, regressões, runtime, erros, desempenho e testes. Não especule nem aprove riscos em segurança, dados, memória ou arquitetura."
+early_access: false
+inheritance: false
+
+reviews:
+  profile: chill
+  path_instructions:
+    - path: "**"
+      instructions: |
+        Para cada achado, informe arquivo/local exato, severidade e impacto, causa técnica, reprodução quando possível, correção recomendada e teste exigido.
+        Priorize defeitos reais, regressões, segurança, integridade de dados, memória e recursos, concorrência, tratamento de erros, desempenho, compatibilidade e casos extremos.
+        Não use especulação, achados apenas de estilo ou rewrites sem justificativa; não aprova automaticamente riscos em segurança, dados, memória ou arquitetura.
+    - path: "src/**/*.rs"
+      instructions: |
+        Revise como parte do CLI e das interfaces GTK4/Libadwaita deste projeto.
+        - Priorize erros de execução, processo, TTY, argumentos, caminhos, Unicode, arquivos, permissões, HOME/XDG, internacionalização e propagação de falhas.
+        - Verifique concorrência entre a GUI e processos externos, uso correto da thread principal do GTK, cancelamento, vazamentos de recursos e estados inconsistentes.
+        - Confira compatibilidade com Rust estável, APIs usadas pelo Cargo/Meson e comportamento real em Arch Linux.
+        - Exija evidências de reprodução e teste para qualquer defeito; não aceite compilação como prova de corretude.
+    - path: "src/actions/**"
+      instructions: |
+        Esta área envolve makepkg, pacman, git, AUR, namcap, shellcheck e limpeza.
+        - Verifique tratamento de status de saída, stderr, diretórios, shells, flags e caminhos que começam com "-".
+        - Preserve BUILDDIR separado do repositório; não permita limpeza ou remoção que ameace src/, pkg/ ou arquivos controlados pelo usuário.
+        - Revise riscos em staging, commit, tag e push: nenhuma operação destrutiva implícita ou publicação acidental sem confirmação adequada.
+        - Priorize regressões de empacotamento, arquivos .SRCINFO inconsistentes, dependências ausentes e falhas silenciosas.
+    - path: "src/gui/**"
+      instructions: |
+        Revise a integração GTK4/Libadwaita e o ciclo de vida da interface.
+        - Verifique ações na thread principal, callbacks assíncronos, estado compartilhado, UI bloqueante e limpeza de recursos.
+        - Preserve a arquitetura existente e as responsabilidades dos módulos; não proponha rewrites apenas cosméticos.
+        - Exija teste ou reprodução para erros de navegação, configuração, atalhos, diálogo e internacionalização.
+    - path: "data/nautilus-extension/**"
+      instructions: |
+        Revise os scripts Python das integrações Nautilus, Caja e Nemo.
+        - Priorize compatibilidade com python-gobject, disponibilidade das extensões por gerenciador de arquivos e erros em menu, DBus e configuração.
+        - Verifique valores de configuração, caminhos locais, subprocessos e fallbacks silenciosos.
+        - Não reporte diferenças meramente cosméticas como bugs sem impacto funcional ou de segurança.
+    - path: "data/ui/**"
+      instructions: |
+        Revise interfaces Blueprint e integração com bindings GTK.
+        - Verifique IDs, widgets, ações, atalhos, transações de estado e sintaxe/compilação dos arquivos .blp.
+        - Considere acessibilidade, internacionalização e preservação do comportamento da GUI.
+    - path: "PKGBUILD"
+      instructions: |
+        Revise a receita para Arch Linux/AUR.
+        - Verifique metadados, dependências, make/install, fontes, checksums, compatibilidade de arquitetura e consistência com .SRCINFO.
+        - Priorize riscos de execução shell, caminhos, arquivos removidos, permissões, publicação e integridade de pacotes.
+        - Não aceite sha256sums fictícios, SKIP injustificado ou mudanças sem regeneração/validação de metadados quando exigida.
+    - path: ".SRCINFO"
+      instructions: |
+        Confirme consistência com PKGBUILD e validação via makepkg --printsrcinfo.
+        - Priorize divergências em pkgver/pkgrel, fontes, checksums, dependências, arquitetura e metadados de pacotes divididos.
+        - Trate regeneração manual incorreta ou artefato desatualizado como defeito real quando houver evidência no diff.
+    - path: "**/meson.build"
+      instructions: |
+        Revise build, empacotamento, instalação e geração de artefatos.
+        - Priorize dependências incorretas, caminhos absolutos ou relativos inválidos, artefatos omitidos e falhas em Meson/Cargo.
+        - Preserve responsabilidades entre Cargo, Meson, gettext, Blueprint e arquivos de dados.
+        - Exija validação reproduzível com os comandos usados no CI ou nos targets afetados.
+    - path: "build.rs"
+      instructions: |
+        Revise geração de código/configuração em tempo de compilação.
+        - Priorize caminhos de arquivo, variáveis de ambiente, encoding, erros ignorados e saída não determinística.
+        - Exija que falhas sejam propagadas ou relatadas com contexto suficiente.
+    - path: "Cargo.toml"
+      instructions: |
+        Revise dependências, targets, features e perfis de build.
+        - Priorize compatibilidade com Rust/GTK/libadwaita, vulnerabilidades, travamentos de versão e builds reproduzíveis.
+        - Não proponha reescritas ou upgrades não ligados ao efeito técnico do diff.
+    - path: "Cargo.lock"
+      instructions: |
+        Revise o lockfile como parte da reprodução de builds.
+        - Priorize mudanças inesperadas de versão, dependências transitivas inseguras ou incompatíveis e divergências sem alteração declarada.
+    - path: ".github/workflows/**"
+      instructions: |
+        Revise o CI em Arch Linux.
+        - Valide dependências, cache, ferramentas, artefatos e comandos de construção/teste.
+        - Priorize falhas reproduzíveis e riscos de segurança em scripts, permissões e versões de ações.
+    - path: "po/**"
+      instructions: |
+        Revise traduções e metadados de localização.
+        - Priorize placeholders, formato gettext, arquivos quebrados, formatos JSON, encoding e strings não localizadas em fluxos afetados.
+        - Preserve a estrutura i18n existente; evite rewriting de catálogos sem necessidade técnica.
+    - path: "data/**/*.json"
+      instructions: |
+        Revise metadados JSON usados pelo empacotamento e pela aplicação.
+        - Priorize sintaxe, IDs, nomes de executáveis, atalhos, categorias, arquivos referenciados e compatibilidade com desktop environments.
+    - path: "**/*test*"
+      instructions: |
+        Avalie testes pela capacidade de reproduzir defeitos e proteger casos extremos.
+        - Priorize asserts específicos, cenários de falha, concorrência, limites de data/hora, filesystem, UTF-8 e integração.
+        - Não equacione compilação ou cobertura com corretude.
